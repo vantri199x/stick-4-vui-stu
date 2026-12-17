@@ -1,0 +1,79 @@
+/* Trang đăng nhập: dùng chung màu, font, header, footer, nút với style.css của trang chủ */
+
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+.auth-page .header { position: static; }
+
+.auth-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px;
+  background: linear-gradient(180deg, var(--yellow-soft) -40%, var(--bg) 60%);
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: 34px 30px 28px;
+  background: #fff;
+  border: 2px solid var(--green-dark);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+
+.auth-card h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.auth-card h1 span {
+  color: var(--green);
+  background: linear-gradient(transparent 62%, var(--yellow) 62%);
+}
+.auth-card__desc { margin-bottom: 22px; color: var(--muted); }
+
+.notice {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid #e8b4a8;
+  border-radius: 10px;
+  background: #fde2dc;
+  color: #7a2418;
+  font-size: 0.95rem;
+}
+.notice[hidden] { display: none; }
+
+.oauth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 18px;
+  border: 2px solid var(--green-dark);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.15s;
+}
+.oauth:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--yellow); }
+.oauth--dark { background: var(--green-dark); color: #fffbea; }
+.oauth[aria-disabled="true"] { opacity: 0.5; pointer-events: none; box-shadow: none; }
+
+.auth-points {
+  margin: 24px 0 0;
+  padding: 16px 0 0 18px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.auth-points li { margin-bottom: 4px; }
+
+@media (max-width: 600px) {
+  .auth-main { padding: 36px 14px; }
+  .auth-card { padding: 28px 20px 22px; box-shadow: 5px 5px 0 var(--yellow); }
+}

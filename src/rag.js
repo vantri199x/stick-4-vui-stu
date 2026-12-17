@@ -155,3 +155,14 @@ export function search(query, k = 4, minScore = MIN_SCORE) {
   const top = scored[0].score;
   return scored.filter((s) => s.score >= minScore && s.score >= top * 0.35).slice(0, k);
 }
+// ===== Thêm vào CUỐI file src/rag.js (cho tab "Tài liệu" của trang quản trị) =====
+export function docStats() {
+  const m = new Map();
+  for (const c of chunks) {
+    const s = m.get(c.file) || { file: c.file, chunks: 0, chars: 0 };
+    s.chunks++;
+    s.chars += c.text.length;
+    m.set(c.file, s);
+  }
+  return [...m.values()];
+}

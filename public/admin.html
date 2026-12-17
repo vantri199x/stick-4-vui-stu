@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị – Stick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- chat.css cung cấp khung sườn chung (thanh bên, thanh trên, màu, font); admin.css chỉ thêm phần riêng -->
+  <link rel="stylesheet" href="chat.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="logo">Stick<span>.</span></a>
+      <span class="admin-badge">Khu vực quản trị</span>
+
+      <nav class="menu" id="menu" aria-label="Chức năng quản trị">
+        <button class="menu__item is-active" data-tab="overview">📊 Tổng quan</button>
+        <button class="menu__item" data-tab="users">👥 Người dùng</button>
+        <button class="menu__item" data-tab="docs">📚 Tài liệu</button>
+      </nav>
+
+      <div class="user" id="user" hidden></div>
+      <div class="sidebar__foot">
+        <a href="/chat.html">← Trang chat</a>
+        <button id="logout">Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Mở menu">☰</button>
+        <span id="page-title">Tổng quan</span>
+        <button class="refresh" id="refresh" title="Tải lại dữ liệu">↻ Tải lại</button>
+      </header>
+
+      <div class="scroll">
+        <div class="content">
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <!-- Tổng quan -->
+          <section class="tab" id="tab-overview">
+            <div class="stats" id="stats"></div>
+
+            <div class="panel">
+              <h2>Câu hỏi 14 ngày gần nhất</h2>
+              <div class="chart" id="chart" role="img" aria-label="Biểu đồ số câu hỏi theo ngày"></div>
+            </div>
+
+            <div class="panel">
+              <h2>Hệ thống</h2>
+              <dl class="kv" id="system"></dl>
+            </div>
+          </section>
+
+          <!-- Người dùng -->
+          <section class="tab" id="tab-users" hidden>
+            <div class="panel">
+              <div class="toolbar">
+                <h2>Người dùng <span class="count" id="user-count"></span></h2>
+                <input type="search" id="user-search" placeholder="Tìm theo tên, email, tài khoản..." aria-label="Tìm người dùng" />
+              </div>
+              <div class="tbl"><table id="user-table">
+                <thead><tr>
+                  <th>Người dùng</th><th>Tài khoản</th><th>Tham gia</th><th>Hoạt động gần nhất</th><th>Câu hỏi</th><th>Trạng thái</th><th></th>
+                </tr></thead>
+                <tbody></tbody>
+              </table></div>
+            </div>
+          </section>
+
+          <!-- Tài liệu -->
+          <section class="tab" id="tab-docs" hidden>
+            <div class="panel">
+              <h2>Tài liệu đã nạp</h2>
+              <div class="tbl"><table id="doc-table">
+                <thead><tr><th>File</th><th>Số đoạn</th><th>Số ký tự</th></tr></thead>
+                <tbody></tbody>
+              </table></div>
+              <p class="hint">Muốn thêm hoặc sửa tài liệu: đặt file vào thư mục <code>docs/</code>, đẩy lên GitHub và triển khai lại.</p>
+            </div>
+
+            <div class="panel">
+              <h2>Thử tìm kiếm trong tài liệu</h2>
+              <p class="hint">Nhập một câu hỏi để xem Stick sẽ chọn đoạn nào và điểm số bao nhiêu. Dùng để chỉnh <code>RAG_MIN_SCORE</code>.</p>
+              <form class="searchbox" id="search-form">
+                <input type="text" id="search-q" maxlength="200" placeholder="Ví dụ: Tháp Hà Nội cần bao nhiêu bước?" aria-label="Câu hỏi thử" />
+                <button type="submit" class="btn-admin">Tìm</button>
+              </form>
+              <div id="search-results"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
