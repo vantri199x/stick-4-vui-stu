@@ -15,7 +15,7 @@
 
 <sub>Trang chủ của Stick. Các số trên ảnh được giải thích ở phần chú thích bên dưới ảnh.</sub>
 
-🌐 **Bản chạy thử:** [https://stick-4-vui-stu.onrender.com](https://stick-4-vui-stu.vercel.app/)
+🌐 **Bản chạy thử:** [https://stick-4-vui-stu.vercel.app/](https://stick-4-vui-stu.vercel.app/)
 
 </div>
 
