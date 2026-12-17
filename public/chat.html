@@ -3,24 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trò chuyện với Stick</title>
+  <title>Trò chuyện với Stick – C &amp; DSA</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="mc-theme.css" />
   <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
   <div class="app">
 
-    <!-- Thanh bên: danh sách hội thoại -->
+    <!-- Thanh bên: Dark Spruce / Inventory Panel -->
     <aside class="sidebar" id="sidebar">
-      <a href="/" class="logo">Stick<span>.</span></a>
-      <button class="btn-new" id="new-chat">+ Cuộc trò chuyện mới</button>
+      <div class="sidebar__head">
+        <a href="/" class="brand-logo" aria-label="Stick Trang chủ">
+          <span class="brand-logo__mark" aria-hidden="true">
+            <svg class="px-icon" viewBox="0 0 16 16" width="22" height="22">
+              <rect x="11" y="2" width="3" height="3" fill="#D49B54"/>
+              <rect x="10" y="3" width="3" height="3" fill="#B87D42"/>
+              <rect x="8" y="5" width="3" height="3" fill="#8E5A2B"/>
+              <rect x="7" y="6" width="3" height="3" fill="#D49B54"/>
+              <rect x="5" y="8" width="3" height="3" fill="#B87D42"/>
+              <rect x="4" y="9" width="3" height="3" fill="#8E5A2B"/>
+              <rect x="2" y="11" width="3" height="3" fill="#5C3818"/>
+              <rect x="12" y="2" width="1" height="1" fill="#F2BF3C"/>
+            </svg>
+          </span>
+          <span class="brand-logo__text">Stick<span>.</span></span>
+        </a>
+        <button type="button" class="sidebar__close" id="sidebar-close" aria-label="Đóng danh sách hội thoại">×</button>
+      </div>
+
+      <button type="button" class="btn-new" id="new-chat">
+        <svg class="px-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <rect x="2" y="2" width="9" height="12" fill="#FCF6E3"/>
+          <rect x="3" y="3" width="7" height="10" fill="#E6D5AC"/>
+          <rect x="4" y="5" width="5" height="1" fill="#4E9A31"/>
+          <rect x="4" y="7" width="4" height="1" fill="#554F3E"/>
+          <rect x="11" y="4" width="2" height="8" fill="#B88414"/>
+          <rect x="13" y="3" width="2" height="3" fill="#FFFFFF"/>
+        </svg>
+        <span>+ Cuộc trò chuyện mới</span>
+      </button>
+
+      <div class="history-label">Túi hội thoại</div>
       <nav class="history" id="history" aria-label="Lịch sử trò chuyện"></nav>
+
       <div class="user" id="user" hidden></div>
+
       <div class="sidebar__foot">
-        <a href="/">← Trang chủ</a>
-        <button id="clear-all">Xóa tất cả</button>
+        <a href="/" class="foot-link">
+          <svg class="px-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <rect x="4" y="1" width="8" height="14" fill="#8E5A2B"/>
+            <rect x="5" y="2" width="6" height="12" fill="#B87D42"/>
+            <rect x="6" y="3" width="2" height="3" fill="#243521"/>
+            <rect x="9" y="3" width="1" height="3" fill="#243521"/>
+            <rect x="9" y="8" width="2" height="1" fill="#F2BF3C"/>
+          </svg>
+          <span>← Trang chủ</span>
+        </a>
+        <button type="button" id="clear-all" class="foot-clear">
+          <svg class="px-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <rect x="3" y="3" width="10" height="2" fill="#D9483E"/>
+            <rect x="6" y="1" width="4" height="2" fill="#D9483E"/>
+            <rect x="4" y="5" width="8" height="9" fill="#8A94A6"/>
+            <rect x="6" y="7" width="1" height="5" fill="#1B1D24"/>
+            <rect x="9" y="7" width="1" height="5" fill="#1B1D24"/>
+          </svg>
+          <span>Xóa tất cả</span>
+        </button>
       </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
@@ -28,21 +86,92 @@
     <!-- Khu vực chính -->
     <main class="main">
       <header class="topbar">
-        <button class="menu-btn" id="menu-btn" aria-label="Mở danh sách hội thoại">☰</button>
-        <span>Stick · Trợ lý C &amp; DSA</span>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Mở danh sách hội thoại">
+          <svg class="px-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
+            <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+            <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="topbar__title">
+          <span>Stick · Trợ lý C &amp; DSA</span>
+        </div>
+        <div class="topbar__actions">
+          <span class="status-pill" id="status-pill" aria-live="polite">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span id="status-text">Sẵn sàng</span>
+          </span>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện Sáng hoặc Tối" aria-pressed="false">
+            <svg class="px-icon" data-theme-icon="moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <rect x="6" y="2" width="4" height="2" fill="#2A251B"/>
+              <rect x="4" y="4" width="3" height="2" fill="#2A251B"/>
+              <rect x="3" y="6" width="3" height="4" fill="#2A251B"/>
+              <rect x="4" y="10" width="3" height="2" fill="#2A251B"/>
+              <rect x="6" y="12" width="5" height="2" fill="#2A251B"/>
+              <rect x="10" y="10" width="3" height="2" fill="#2A251B"/>
+              <rect x="7" y="3" width="2" height="2" fill="#F2BF3C"/>
+              <rect x="5" y="5" width="2" height="5" fill="#F2BF3C"/>
+              <rect x="7" y="11" width="4" height="2" fill="#F2BF3C"/>
+            </svg>
+            <svg class="px-icon" data-theme-icon="sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" hidden>
+              <rect x="7" y="1" width="2" height="2" fill="#F5C542"/>
+              <rect x="7" y="13" width="2" height="2" fill="#F5C542"/>
+              <rect x="1" y="7" width="2" height="2" fill="#F5C542"/>
+              <rect x="13" y="7" width="2" height="2" fill="#F5C542"/>
+              <rect x="3" y="3" width="2" height="2" fill="#F5C542"/>
+              <rect x="11" y="3" width="2" height="2" fill="#F5C542"/>
+              <rect x="3" y="11" width="2" height="2" fill="#F5C542"/>
+              <rect x="11" y="11" width="2" height="2" fill="#F5C542"/>
+              <rect x="5" y="5" width="6" height="6" fill="#F2BF3C"/>
+              <rect x="6" y="6" width="4" height="4" fill="#FFF3B0"/>
+            </svg>
+            <span class="theme-toggle__label" data-theme-label>Tối</span>
+          </button>
+        </div>
       </header>
 
       <div class="scroll" id="scroll">
         <section class="welcome" id="welcome">
+          <div class="welcome__mascot" aria-hidden="true">
+            <svg class="px-icon" viewBox="0 0 16 16" width="44" height="44">
+              <rect width="16" height="16" fill="#243521"/>
+              <rect x="0" y="0" width="16" height="2" fill="#4E9A31"/>
+              <rect x="11" y="3" width="2" height="2" fill="#D49B54"/>
+              <rect x="10" y="4" width="2" height="2" fill="#B87D42"/>
+              <rect x="9" y="5" width="2" height="2" fill="#8E5A2B"/>
+              <rect x="8" y="6" width="2" height="2" fill="#D49B54"/>
+              <rect x="7" y="7" width="2" height="2" fill="#B87D42"/>
+              <rect x="6" y="8" width="2" height="2" fill="#8E5A2B"/>
+              <rect x="5" y="9" width="2" height="2" fill="#B87D42"/>
+              <rect x="4" y="10" width="2" height="2" fill="#8E5A2B"/>
+              <rect x="3" y="11" width="2" height="2" fill="#5C3818"/>
+              <rect x="12" y="3" width="1" height="1" fill="#F2BF3C"/>
+            </svg>
+          </div>
           <h1>Xin chào, mình là <span>Stick</span></h1>
           <p>Hỏi mình bất cứ điều gì về lập trình C và cấu trúc dữ liệu &amp; giải thuật.</p>
+
+          <div class="hotbar-label">Chọn nhanh câu hỏi gợi ý (Hotbar)</div>
           <div class="chips">
-            <button class="chip">Con trỏ trong C là gì? Cho ví dụ.</button>
-            <button class="chip">Khác nhau giữa stack và queue?</button>
-            <button class="chip">Giải thích độ phức tạp Big-O</button>
-            <button class="chip">Bài toán tháp Hà Nội trong DSA</button>
+            <button type="button" class="chip" data-prompt="Bài toán tháp Hà Nội trong DSA">
+              <span class="chip__slot" aria-hidden="true">[1]</span>
+              <span class="chip__text">Bài toán tháp Hà Nội trong DSA</span>
+            </button>
+            <button type="button" class="chip" data-prompt="Con trỏ và cấp phát động trong C">
+              <span class="chip__slot" aria-hidden="true">[2]</span>
+              <span class="chip__text">Con trỏ và cấp phát động trong C</span>
+            </button>
+            <button type="button" class="chip" data-prompt="So sánh Quick Sort và Merge Sort">
+              <span class="chip__slot" aria-hidden="true">[3]</span>
+              <span class="chip__text">So sánh Quick Sort và Merge Sort</span>
+            </button>
+            <button type="button" class="chip" data-prompt="Cài đặt danh sách liên kết đơn">
+              <span class="chip__slot" aria-hidden="true">[4]</span>
+              <span class="chip__text">Cài đặt danh sách liên kết đơn</span>
+            </button>
           </div>
         </section>
+
         <div class="thread" id="thread" aria-live="polite"></div>
       </div>
 
@@ -50,12 +179,50 @@
         <form class="composer" id="composer">
           <textarea id="input" rows="1" maxlength="1000"
                     placeholder="Nhập câu hỏi cho Stick..." aria-label="Câu hỏi"></textarea>
-          <button type="submit" id="send" aria-label="Gửi" disabled>↑</button>
+          <button type="submit" id="send" aria-label="Gửi" disabled>
+            <svg class="px-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+              <rect x="7" y="4" width="2" height="10" fill="currentColor"/>
+              <rect x="5" y="5" width="2" height="2" fill="currentColor"/>
+              <rect x="9" y="5" width="2" height="2" fill="currentColor"/>
+              <rect x="3" y="7" width="2" height="2" fill="currentColor"/>
+              <rect x="11" y="7" width="2" height="2" fill="currentColor"/>
+              <rect x="7" y="2" width="2" height="2" fill="currentColor"/>
+            </svg>
+          </button>
         </form>
         <p class="disclaimer">Stick là AI và có thể trả lời sai. Hãy đối chiếu với giáo trình. Đừng nhập thông tin cá nhân.</p>
       </div>
     </main>
   </div>
+
+  <!-- Modal xác nhận phong cách menu Minecraft -->
+  <div class="mc-modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="mc-modal__backdrop" id="confirm-backdrop"></div>
+    <div class="mc-modal__panel mc-box">
+      <div class="mc-modal__head">
+        <svg class="px-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#C93B32"/>
+          <rect x="4" y="4" width="8" height="8" fill="#FCE4E1"/>
+          <rect x="5" y="5" width="2" height="2" fill="#C93B32"/>
+          <rect x="9" y="5" width="2" height="2" fill="#C93B32"/>
+          <rect x="7" y="7" width="2" height="2" fill="#C93B32"/>
+          <rect x="5" y="9" width="2" height="2" fill="#C93B32"/>
+          <rect x="9" y="9" width="2" height="2" fill="#C93B32"/>
+        </svg>
+        <h2 id="confirm-title">Xóa toàn bộ lịch sử?</h2>
+      </div>
+      <p class="mc-modal__desc">
+        Tất cả cuộc trò chuyện của tài khoản này trên trình duyệt sẽ bị xóa và không thể khôi phục.
+      </p>
+      <div class="mc-modal__actions">
+        <button type="button" class="mc-btn mc-btn--stone" id="confirm-cancel">Hủy bỏ</button>
+        <button type="button" class="mc-btn mc-btn--redstone" id="confirm-ok">Xóa tất cả</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mc-toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
   <script src="chat.js"></script>
 </body>
 </html>

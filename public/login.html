@@ -4,9 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đăng nhập / Đăng ký – Stick</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="mc-theme.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="auth.css" />
 </head>
@@ -14,16 +22,65 @@
 
   <header class="header">
     <div class="container header__inner">
-      <a href="/" class="logo">Stick<span>.</span></a>
+      <a href="/" class="brand-logo" aria-label="Stick Trang chủ">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg class="px-icon" viewBox="0 0 16 16" width="22" height="22">
+            <rect x="11" y="2" width="3" height="3" fill="#D49B54"/>
+            <rect x="10" y="3" width="3" height="3" fill="#B87D42"/>
+            <rect x="8" y="5" width="3" height="3" fill="#8E5A2B"/>
+            <rect x="7" y="6" width="3" height="3" fill="#D49B54"/>
+            <rect x="5" y="8" width="3" height="3" fill="#B87D42"/>
+            <rect x="4" y="9" width="3" height="3" fill="#8E5A2B"/>
+            <rect x="2" y="11" width="3" height="3" fill="#5C3818"/>
+            <rect x="12" y="2" width="1" height="1" fill="#F2BF3C"/>
+          </svg>
+        </span>
+        <span class="brand-logo__text">Stick<span>.</span></span>
+      </a>
+
       <nav class="nav">
-        <a href="/">← Trang chủ</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện Sáng hoặc Tối" aria-pressed="false">
+          <svg class="px-icon" data-theme-icon="moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <rect x="6" y="2" width="4" height="2" fill="#2A251B"/>
+            <rect x="4" y="4" width="3" height="2" fill="#2A251B"/>
+            <rect x="3" y="6" width="3" height="4" fill="#2A251B"/>
+            <rect x="4" y="10" width="3" height="2" fill="#2A251B"/>
+            <rect x="6" y="12" width="5" height="2" fill="#2A251B"/>
+            <rect x="10" y="10" width="3" height="2" fill="#2A251B"/>
+            <rect x="7" y="3" width="2" height="2" fill="#F2BF3C"/>
+            <rect x="5" y="5" width="2" height="5" fill="#F2BF3C"/>
+            <rect x="7" y="11" width="4" height="2" fill="#F2BF3C"/>
+          </svg>
+          <svg class="px-icon" data-theme-icon="sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" hidden>
+            <rect x="7" y="1" width="2" height="2" fill="#F5C542"/>
+            <rect x="7" y="13" width="2" height="2" fill="#F5C542"/>
+            <rect x="1" y="7" width="2" height="2" fill="#F5C542"/>
+            <rect x="13" y="7" width="2" height="2" fill="#F5C542"/>
+            <rect x="3" y="3" width="2" height="2" fill="#F5C542"/>
+            <rect x="11" y="3" width="2" height="2" fill="#F5C542"/>
+            <rect x="3" y="11" width="2" height="2" fill="#F5C542"/>
+            <rect x="11" y="11" width="2" height="2" fill="#F5C542"/>
+            <rect x="5" y="5" width="6" height="6" fill="#F2BF3C"/>
+            <rect x="6" y="6" width="4" height="4" fill="#FFF3B0"/>
+          </svg>
+          <span class="theme-toggle__label" data-theme-label>Tối</span>
+        </button>
+        <a href="/" class="nav__home-link">← Trang chủ</a>
       </nav>
     </div>
   </header>
 
   <main class="auth-main">
-    <section class="auth-card" aria-labelledby="auth-title">
-      <p class="tag">Đăng nhập / Đăng ký</p>
+    <section class="auth-card mc-box" aria-labelledby="auth-title">
+      <div class="auth-tag">
+        <svg class="px-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <rect x="5" y="2" width="6" height="4" fill="#4E9A31"/>
+          <rect x="3" y="6" width="10" height="8" fill="#F2BF3C"/>
+          <rect x="7" y="9" width="2" height="3" fill="#2A1D04"/>
+        </svg>
+        <span>ĐĂNG NHẬP / ĐĂNG KÝ</span>
+      </div>
+
       <h1 id="auth-title">Chào mừng đến với <span>Stick</span></h1>
       <p class="auth-card__desc">
         Dùng tài khoản Google hoặc GitHub để hỏi Stick về C và DSA.
@@ -33,7 +90,7 @@
       <div id="notice" class="notice" role="alert" hidden></div>
 
       <a class="oauth" id="btn-google" href="/auth/google">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.09A12 12 0 0 0 12 24z"/>
           <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.63H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.37l4-3.09z"/>
@@ -43,7 +100,7 @@
       </a>
 
       <a class="oauth oauth--dark" id="btn-github" href="/auth/github">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
         </svg>
         <span>Tiếp tục với GitHub</span>
@@ -59,7 +116,11 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Stick – dự án demo cho sinh viên. Câu trả lời của AI có thể sai, hãy đối chiếu với giáo trình.</p>
+      <div class="wooden-sign">
+        <span class="wooden-sign__nail" aria-hidden="true"></span>
+        <p>Stick – dự án demo cho sinh viên. Câu trả lời của AI có thể sai, hãy đối chiếu với giáo trình.</p>
+        <span class="wooden-sign__nail" aria-hidden="true"></span>
+      </div>
     </div>
   </footer>
 

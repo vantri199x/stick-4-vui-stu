@@ -1,10 +1,14 @@
 const STORE_PREFIX = "stick.chats.v1";
 const $ = (id) => document.getElementById(id);
 const el = {
-  sidebar: $("sidebar"), scrim: $("scrim"), menuBtn: $("menu-btn"),
+  sidebar: $("sidebar"), scrim: $("scrim"), menuBtn: $("menu-btn"), sidebarClose: $("sidebar-close"),
   newChat: $("new-chat"), clearAll: $("clear-all"), history: $("history"),
   scroll: $("scroll"), thread: $("thread"), welcome: $("welcome"),
-  form: $("composer"), input: $("input"), send: $("send"), user: $("user")
+  form: $("composer"), input: $("input"), send: $("send"), user: $("user"),
+  statusPill: $("status-pill"), statusText: $("status-text"),
+  confirmModal: $("confirm-modal"), confirmBackdrop: $("confirm-backdrop"),
+  confirmCancel: $("confirm-cancel"), confirmOk: $("confirm-ok"),
+  toastWrap: $("toast-wrap")
 };
 
 // Tên hiển thị thân thiện cho file nguồn (sửa cho khớp tài liệu của bạn)
@@ -18,6 +22,104 @@ let storeKey = null;         // khóa lưu trữ riêng cho từng tài khoản 
 let chats = [];              // [{ id, title, updated, messages: [{ role: "user" | "bot", text, sources? }] }]
 let currentId = null;        // null = cuộc trò chuyện mới (chưa lưu)
 let busy = false;
+
+/* ---------- Tạo SVG pixel-art an toàn (không dùng innerHTML) ---------- */
+const SVG_NS = "http://www.w3.org/2000/svg";
+function makePixelSvg(rects, size = 16) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "px-icon");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("aria-hidden", "true");
+  rects.forEach(([x, y, w, h, fill]) => {
+    const r = document.createElementNS(SVG_NS, "rect");
+    r.setAttribute("x", String(x));
+    r.setAttribute("y", String(y));
+    r.setAttribute("width", String(w));
+    r.setAttribute("height", String(h));
+    r.setAttribute("fill", fill);
+    svg.appendChild(r);
+  });
+  return svg;
+}
+
+const STICK_ICON_RECTS = [
+  [11, 2, 3, 3, "#D49B54"],
+  [10, 3, 3, 3, "#B87D42"],
+  [8, 5, 3, 3, "#8E5A2B"],
+  [7, 6, 3, 3, "#D49B54"],
+  [5, 8, 3, 3, "#B87D42"],
+  [4, 9, 3, 3, "#8E5A2B"],
+  [2, 11, 3, 3, "#5C3818"],
+  [12, 2, 1, 1, "#F2BF3C"]
+];
+
+const COPY_ICON_RECTS = [
+  [3, 2, 7, 10, "#EFECE6"],
+  [4, 3, 5, 8, "#282C37"],
+  [6, 4, 7, 10, "#EFECE6"],
+  [7, 5, 5, 8, "#282C37"],
+  [8, 7, 3, 1, "#F5C542"],
+  [8, 9, 3, 1, "#4AEDD9"]
+];
+
+const BARRIER_ICON_RECTS = [
+  [2, 2, 12, 12, "#C93B32"],
+  [4, 4, 8, 8, "#FCE4E1"],
+  [5, 5, 2, 2, "#C93B32"],
+  [9, 5, 2, 2, "#C93B32"],
+  [7, 7, 2, 2, "#C93B32"],
+  [5, 9, 2, 2, "#C93B32"],
+  [9, 9, 2, 2, "#C93B32"]
+];
+
+const DOOR_ICON_RECTS = [
+  [4, 1, 8, 14, "#A4B0BE"],
+  [5, 2, 6, 12, "#DFE4EA"],
+  [6, 4, 4, 3, "#2F3542"],
+  [9, 8, 2, 1, "#C93B32"]
+];
+
+const CHEST_ICON_RECTS = [
+  [2, 3, 12, 10, "#8E5A2B"],
+  [3, 4, 10, 8, "#B87D42"],
+  [2, 7, 12, 1, "#2A1D04"],
+  [7, 6, 2, 3, "#F2BF3C"]
+];
+
+function createBotAvatar() {
+  const av = document.createElement("div");
+  av.className = "avatar";
+  av.title = "Stick";
+  av.appendChild(makePixelSvg(STICK_ICON_RECTS, 20));
+  return av;
+}
+
+/* ---------- Toast kiểu Advancement Unlocked ---------- */
+let toastTimer = null;
+function showToast(title, message) {
+  if (!el.toastWrap) return;
+  const toast = document.createElement("div");
+  toast.className = "mc-toast";
+  toast.appendChild(makePixelSvg(CHEST_ICON_RECTS, 22));
+
+  const txt = document.createElement("div");
+  const t = document.createElement("span");
+  t.className = "mc-toast__title";
+  t.textContent = title;
+  const m = document.createElement("span");
+  m.className = "mc-toast__msg";
+  m.textContent = message;
+  txt.append(t, m);
+  toast.appendChild(txt);
+
+  el.toastWrap.replaceChildren(toast);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.remove();
+  }, 2200);
+}
 
 /* ---------- Lưu trữ trong trình duyệt (mỗi tài khoản một kho riêng) ---------- */
 function loadChats() {
@@ -162,7 +264,77 @@ function renderText(container, text) {
   }
 }
 
-// Khối code có nút "Chép"
+/* ---------- Tô màu cú pháp C/DSA an toàn (quặng Minecraft) ---------- */
+const C_KEYWORDS = new Set([
+  "auto", "break", "case", "char", "const", "continue", "default", "do",
+  "double", "else", "enum", "extern", "float", "for", "goto", "if", "inline",
+  "int", "long", "register", "restrict", "return", "short", "signed", "sizeof",
+  "static", "struct", "switch", "typedef", "union", "unsigned", "void",
+  "volatile", "while", "bool", "true", "false", "NULL", "size_t", "nullptr",
+  "class", "public", "private", "template", "typename", "using", "namespace", "std"
+]);
+
+const CODE_TOKEN_RE = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*|^\s*#\s*[a-zA-Z_]+[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b|\b[A-Za-z_]\w*(?=\s*\()|\b[A-Za-z_]\w*\b|[+\-*/%=!<>&|^~?:]+)/gm;
+
+function highlightCode(codeEl, source) {
+  let last = 0;
+  CODE_TOKEN_RE.lastIndex = 0;
+  let m;
+  while ((m = CODE_TOKEN_RE.exec(source)) !== null) {
+    if (m.index > last) {
+      codeEl.appendChild(document.createTextNode(source.slice(last, m.index)));
+    }
+    const tok = m[0];
+    let cls = "";
+    if (tok.startsWith("//") || tok.startsWith("/*")) cls = "tok-cm";
+    else if (tok.trimStart().startsWith("#")) cls = "tok-pp";
+    else if (tok.startsWith("\"") || tok.startsWith("'")) cls = "tok-str";
+    else if (/^\d/.test(tok)) cls = "tok-num";
+    else if (C_KEYWORDS.has(tok)) cls = "tok-kw";
+    else if (/^[A-Za-z_]\w*$/.test(tok)) {
+      // Only reached when followed by `(` because of lookahead, unless keyword
+      const nextChar = source.slice(CODE_TOKEN_RE.lastIndex).match(/^\s*\(/);
+      if (nextChar) cls = "tok-fn";
+    } else {
+      cls = "tok-op";
+    }
+
+    if (cls) {
+      const span = document.createElement("span");
+      span.className = cls;
+      span.textContent = tok;
+      codeEl.appendChild(span);
+    } else {
+      codeEl.appendChild(document.createTextNode(tok));
+    }
+    last = CODE_TOKEN_RE.lastIndex;
+  }
+  if (last < source.length) {
+    codeEl.appendChild(document.createTextNode(source.slice(last)));
+  }
+}
+
+async function copyToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch { /* fallback below */ }
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+// Khối code Command-Block có nút "Chép" + toast "Đã chép!"
 function renderCode(container, block) {
   const nl = block.indexOf("\n");
   const lang = nl === -1 ? "" : block.slice(0, nl).trim();
@@ -173,24 +345,39 @@ function renderCode(container, block) {
 
   const bar = document.createElement("div");
   bar.className = "code__bar";
+
   const label = document.createElement("span");
-  label.textContent = lang || "code";
+  label.className = "code__lang";
+  label.textContent = (lang || "code").toUpperCase();
+
   const copy = document.createElement("button");
   copy.type = "button";
   copy.className = "code__copy";
-  copy.textContent = "Chép";
+  const copyText = document.createElement("span");
+  copyText.textContent = "Chép";
+  copy.append(makePixelSvg(COPY_ICON_RECTS, 14), copyText);
+
+  let copyTimer = null;
   copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      copy.textContent = "Đã chép";
-    } catch { copy.textContent = "Lỗi"; }
-    setTimeout(() => (copy.textContent = "Chép"), 1500);
+    clearTimeout(copyTimer);
+    const ok = await copyToClipboard(code);
+    if (ok) {
+      copyText.textContent = "Đã chép!";
+      copy.classList.add("is-copied");
+      showToast("Đã chép!", `Đã lưu đoạn mã ${(lang || "code").toUpperCase()} vào bộ nhớ tạm.`);
+    } else {
+      copyText.textContent = "Lỗi";
+    }
+    copyTimer = setTimeout(() => {
+      copyText.textContent = "Chép";
+      copy.classList.remove("is-copied");
+    }, 1800);
   });
   bar.append(label, copy);
 
   const pre = document.createElement("pre");
   const codeEl = document.createElement("code");
-  codeEl.textContent = code;
+  highlightCode(codeEl, code);
   pre.appendChild(codeEl);
 
   wrap.append(bar, pre);
@@ -297,19 +484,45 @@ function renderSources(body, sources) {
   body.appendChild(box);
 }
 
-function appendMessage(role, text, kind, sources) {
+function appendMessage(role, text, kind, sources, retryText) {
   const row = document.createElement("div");
   row.className = `row row--${role}` + (kind ? ` row--${kind}` : "");
   if (role === "bot") {
-    const av = document.createElement("div");
-    av.className = "avatar";
-    av.textContent = "S";
-    row.appendChild(av);
+    row.appendChild(createBotAvatar());
   }
   const body = document.createElement("div");
   body.className = "bubble";
-  if (role === "bot" && kind !== "error") renderMarkdown(body, text);
-  else body.textContent = text;
+
+  if (role === "bot" && kind === "error") {
+    const card = document.createElement("div");
+    card.className = "error-card";
+    card.appendChild(makePixelSvg(BARRIER_ICON_RECTS, 20));
+
+    const content = document.createElement("div");
+    content.className = "error-card__body";
+    const p = document.createElement("p");
+    p.className = "error-card__text";
+    p.textContent = text;
+    content.appendChild(p);
+
+    if (retryText) {
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "mc-btn mc-btn--stone error-card__retry";
+      retryBtn.textContent = "Thử lại";
+      retryBtn.addEventListener("click", () => {
+        if (!busy) sendMessage(retryText);
+      });
+      content.appendChild(retryBtn);
+    }
+
+    card.appendChild(content);
+    body.appendChild(card);
+  } else if (role === "bot") {
+    renderMarkdown(body, text);
+  } else {
+    body.textContent = text;
+  }
 
   if (sources && sources.length) renderSources(body, sources);
 
@@ -322,13 +535,32 @@ function appendMessage(role, text, kind, sources) {
 function appendTyping() {
   const row = document.createElement("div");
   row.className = "row row--bot";
-  row.innerHTML = '<div class="avatar">S</div><div class="bubble"><div class="typing"><i></i><i></i><i></i></div></div>';  // chuỗi cố định do ta viết, không có dữ liệu người dùng
+  row.appendChild(createBotAvatar());
+
+  const body = document.createElement("div");
+  body.className = "bubble";
+
+  const typing = document.createElement("div");
+  typing.className = "typing";
+
+  const orbs = document.createElement("div");
+  orbs.className = "typing__orbs";
+  orbs.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+
+  const label = document.createElement("span");
+  label.className = "typing__label";
+  label.textContent = "Stick đang suy nghĩ...";
+
+  typing.append(orbs, label);
+  body.appendChild(typing);
+  row.appendChild(body);
+
   el.thread.appendChild(row);
   scrollDown();
   return row;
 }
 
-/* ---------- Tài khoản đang đăng nhập ---------- */
+/* ---------- Tài khoản đang đăng nhập (Player HUD Slot) ---------- */
 function renderUser(me) {
   el.user.replaceChildren();
 
@@ -340,11 +572,15 @@ function renderUser(me) {
     img.src = me.avatar;
     img.alt = "";
     img.referrerPolicy = "no-referrer";
-    img.addEventListener("error", () => { img.remove(); av.textContent = initial; });
+    img.addEventListener("error", () => { img.remove(); av.textContent = initial; av.appendChild(dot); });
     av.appendChild(img);
   } else {
     av.textContent = initial;
   }
+  const dot = document.createElement("span");
+  dot.className = "user__status";
+  dot.title = "Trực tuyến";
+  av.appendChild(dot);
 
   const info = document.createElement("div");
   info.className = "user__info";
@@ -365,8 +601,10 @@ function renderUser(me) {
   }
   const out = document.createElement("button");
   out.type = "button";
-  out.className = "user__btn";
-  out.textContent = "Đăng xuất";
+  out.className = "user__btn user__btn--logout";
+  const outLabel = document.createElement("span");
+  outLabel.textContent = "Đăng xuất";
+  out.append(makePixelSvg(DOOR_ICON_RECTS, 14), outLabel);
   out.addEventListener("click", logout);
   actions.appendChild(out);
 
@@ -389,11 +627,13 @@ function renderHistory() {
     row.className = "hist" + (c.id === currentId ? " hist--active" : "");
 
     const open = document.createElement("button");
+    open.type = "button";
     open.className = "hist__open";
     open.textContent = c.title;
     open.addEventListener("click", () => { currentId = c.id; renderAll(); closeSidebar(); });
 
     const del = document.createElement("button");
+    del.type = "button";
     del.className = "hist__del";
     del.textContent = "×";
     del.setAttribute("aria-label", "Xóa cuộc trò chuyện");
@@ -420,7 +660,14 @@ function renderThread() {
 
 function renderAll() { renderHistory(); renderThread(); }
 
-/* ---------- Gửi câu hỏi ---------- */
+/* ---------- Trạng thái đang gửi & Gửi câu hỏi ---------- */
+function setBusyUI(isBusy) {
+  busy = isBusy;
+  if (el.form) el.form.dataset.busy = isBusy ? "true" : "false";
+  if (el.statusPill) el.statusPill.classList.toggle("is-busy", isBusy);
+  if (el.statusText) el.statusText.textContent = isBusy ? "Đang trả lời..." : "Sẵn sàng";
+}
+
 function autosize() {
   el.input.style.height = "auto";
   el.input.style.height = Math.min(el.input.scrollHeight, 200) + "px";
@@ -430,7 +677,7 @@ function autosize() {
 async function sendMessage(raw) {
   const text = raw.trim();
   if (!text || busy || !storeKey) return;
-  busy = true;
+  setBusyUI(true);
 
   let chat = currentChat();
   const isNew = !chat;
@@ -461,7 +708,7 @@ async function sendMessage(raw) {
     typing.remove();
 
     if (!res.ok || !data.reply) {
-      appendMessage("bot", data.error || "Có lỗi xảy ra, thử lại nhé.", "error");
+      appendMessage("bot", data.error || "Có lỗi xảy ra, thử lại nhé.", "error", undefined, text);
       el.input.value = text;                  // trả câu hỏi về ô nhập để gửi lại
     } else {
       chat.messages.push(
@@ -477,14 +724,42 @@ async function sendMessage(raw) {
   } catch (err) {
     console.error("Lỗi gọi /api/chat:", err);
     typing.remove();
-    appendMessage("bot", "Không kết nối được tới Stick. Kiểm tra server đang chạy chưa nhé.", "error");
+    appendMessage("bot", "Không kết nối được tới Stick. Kiểm tra server đang chạy chưa nhé.", "error", undefined, text);
     el.input.value = text;
   } finally {
-    busy = false;
+    setBusyUI(false);
     autosize();
     el.input.focus();
   }
 }
+
+/* ---------- Modal xác nhận xóa tất cả ---------- */
+function openConfirmModal() {
+  if (!chats.length) return;
+  if (!el.confirmModal) {
+    if (!confirm("Xóa toàn bộ lịch sử trò chuyện của tài khoản này trên trình duyệt này?")) return;
+    chats = []; currentId = null; saveChats(); renderAll();
+    return;
+  }
+  el.confirmModal.hidden = false;
+  el.confirmCancel?.focus();
+}
+
+function closeConfirmModal() {
+  if (el.confirmModal) el.confirmModal.hidden = true;
+}
+
+el.confirmCancel?.addEventListener("click", closeConfirmModal);
+el.confirmBackdrop?.addEventListener("click", closeConfirmModal);
+el.confirmOk?.addEventListener("click", () => {
+  chats = [];
+  currentId = null;
+  saveChats();
+  renderAll();
+  closeConfirmModal();
+  closeSidebar();
+  showToast("Đã dọn túi!", "Toàn bộ lịch sử trò chuyện đã được xóa.");
+});
 
 /* ---------- Sự kiện ---------- */
 el.form.addEventListener("submit", (e) => { e.preventDefault(); sendMessage(el.input.value); });
@@ -497,19 +772,23 @@ el.input.addEventListener("keydown", (e) => {
   }
 });
 document.querySelectorAll(".chip").forEach((chip) =>
-  chip.addEventListener("click", () => sendMessage(chip.textContent))
+  chip.addEventListener("click", () => sendMessage(chip.dataset.prompt || chip.textContent))
 );
 
 el.newChat.addEventListener("click", () => { currentId = null; renderAll(); closeSidebar(); el.input.focus(); });
-el.clearAll.addEventListener("click", () => {
-  if (!chats.length || !confirm("Xóa toàn bộ lịch sử trò chuyện của tài khoản này trên trình duyệt này?")) return;
-  chats = []; currentId = null; saveChats(); renderAll();
-});
+el.clearAll.addEventListener("click", openConfirmModal);
 
 function openSidebar() { el.sidebar.classList.add("open"); el.scrim.hidden = false; }
 function closeSidebar() { el.sidebar.classList.remove("open"); el.scrim.hidden = true; }
 el.menuBtn.addEventListener("click", openSidebar);
+el.sidebarClose?.addEventListener("click", closeSidebar);
 el.scrim.addEventListener("click", closeSidebar);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (el.confirmModal && !el.confirmModal.hidden) closeConfirmModal();
+    else if (el.sidebar.classList.contains("open")) closeSidebar();
+  }
+});
 
 /* ---------- Khởi động: biết ai đang đăng nhập rồi mới tải lịch sử ---------- */
 async function init() {

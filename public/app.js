@@ -7,22 +7,24 @@ const form = document.getElementById("chat-form");
 const input = document.getElementById("chat-input");
 const sendBtn = document.getElementById("chat-send");
 
-// 2. Mở / đóng khung chat
-function openChat() {
-  chat.hidden = false;
-  fab.hidden = true;
-  if (messages.children.length === 0) {
-    addMessage("bot", "Chào bạn! Mình là Stick, trợ lý môn C và DSA. Bạn đang thắc mắc điều gì?");
+// 2. Mở / đóng khung chat (chỉ kích hoạt khi widget nhúng tồn tại trên trang)
+if (fab && chat && closeBtn && messages && form && input && sendBtn) {
+  function openChat() {
+    chat.hidden = false;
+    fab.hidden = true;
+    if (messages.children.length === 0) {
+      addMessage("bot", "Chào bạn! Mình là Stick, trợ lý môn C và DSA. Bạn đang thắc mắc điều gì?");
+    }
+    input.focus();
   }
-  input.focus();
+  function closeChat() {
+    chat.hidden = true;
+    fab.hidden = false;
+  }
+  fab.addEventListener("click", openChat);
+  closeBtn.addEventListener("click", closeChat);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.hidden) closeChat(); });
 }
-function closeChat() {
-  chat.hidden = true;
-  fab.hidden = false;
-}
-fab.addEventListener("click", openChat);
-closeBtn.addEventListener("click", closeChat);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.hidden) closeChat(); });
 
 // 3. Hiển thị tin nhắn
 // Tách văn bản theo cặp ``` để vẽ khối code; luôn dùng textContent (không dùng innerHTML)
@@ -56,32 +58,34 @@ function setBusy(busy) {
 }
 
 // 4. Gửi câu hỏi tới backend
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();                              // chặn trình duyệt tải lại trang
-  const text = input.value.trim();
-  if (!text) return;
+if (form && input && sendBtn && messages) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();                              // chặn trình duyệt tải lại trang
+    const text = input.value.trim();
+    if (!text) return;
 
-  addMessage("user", text);
-  input.value = "";
-  setBusy(true);
-  const typing = addMessage("bot", "Stick đang suy nghĩ...");
-  typing.classList.add("msg--typing");
+    addMessage("user", text);
+    input.value = "";
+    setBusy(true);
+    const typing = addMessage("bot", "Stick đang suy nghĩ...");
+    typing.classList.add("msg--typing");
 
-  try {
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text })
-    });
-    const data = await res.json();
-    typing.remove();
-    if (!res.ok) addMessage("error", data.error || "Có lỗi xảy ra, thử lại nhé.");
-    else addMessage("bot", data.reply);
-  } catch (err) {
-    typing.remove();
-    addMessage("error", "Không kết nối được tới Stick. Kiểm tra server đang chạy chưa nhé.");
-  } finally {
-    setBusy(false);
-    input.focus();
-  }
-});
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      typing.remove();
+      if (!res.ok) addMessage("error", data.error || "Có lỗi xảy ra, thử lại nhé.");
+      else addMessage("bot", data.reply);
+    } catch (err) {
+      typing.remove();
+      addMessage("error", "Không kết nối được tới Stick. Kiểm tra server đang chạy chưa nhé.");
+    } finally {
+      setBusy(false);
+      input.focus();
+    }
+  });
+}
