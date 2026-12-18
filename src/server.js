@@ -9,39 +9,63 @@ import { fileURLToPath } from "node:url";
 import { askStick } from "./ai.js";
 import { loadDocs, search } from "./rag.js";
 import * as store from "./store.js";
-import { router as authRouter, attachUser, requireAuth, csrfGuard, pageGuard, configured, BASE_URL } from "./auth.js";
+import {
+  router as authRouter,
+  attachUser,
+  requireAuth,
+  csrfGuard,
+  pageGuard,
+  configured,
+  BASE_URL
+} from "./auth.js";
 import { createAdminRouter } from "./admin-api.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const IS_PROD = process.env.NODE_ENV === "production" || IS_VERCEL;
 
-const loaded = loadDocs(path.join(__dirname, "..", "docs"));
-console.log(`Đã nạp ${loaded.chunks} đoạn tài liệu từ ${loaded.files} file.`);
-if (loaded.chunks === 0) console.warn("Chưa có tài liệu nào trong thư mục docs/.");
+let loaded = { chunks: 0, files: 0 };
+try {
+  loaded = loadDocs(path.join(__dirname, "..", "docs"));
+  console.log(`Đã nạp ${loaded.chunks} đoạn tài liệu từ ${loaded.files} file.`);
+  if (loaded.chunks === 0) console.warn("Chưa có tài liệu nào trong thư mục docs/.");
+} catch (err) {
+  console.error("Lỗi khi nạp thư mục docs/:", err?.message);
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const IS_PROD = process.env.NODE_ENV === "production";
 const RATE_PER_MIN = Number(process.env.RATE_PER_MIN) || 8;
 const DAILY_LIMIT = Number(process.env.DAILY_LIMIT) || 300;
 const AI_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS) || 25000;
 const MOCK = process.env.AI_MOCK === "true";
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+const MODEL = (
+  process.env.GROQ_MODELS || "openai/gpt-oss-120b,openai/gpt-oss-20b"
+)
+  .split(",")
+  .map((m) => m.trim())
+  .filter(Boolean)
+  .join(", ");
 
-// Khi chạy sau một máy chủ trung gian (lúc triển khai), đặt TRUST_PROXY=1 để lấy đúng địa chỉ và giao thức người dùng
-app.set("trust proxy", Number(process.env.TRUST_PROXY) || 0);
-if (IS_PROD && !process.env.TRUST_PROXY) {
+// Khi chạy sau proxy (Vercel tự nhận là 1; nền tảng khác như Render đặt TRUST_PROXY=1)
+app.set("trust proxy", Number(process.env.TRUST_PROXY) || (IS_VERCEL ? 1 : 0));
+if (IS_PROD && !process.env.TRUST_PROXY && !IS_VERCEL) {
   console.warn("Đang chạy production mà chưa đặt TRUST_PROXY=1: cookie đăng nhập có thể không được gửi đi trên Render.");
 }
 
 /* ---------- Khóa ký cookie đăng nhập ---------- */
 let SESSION_SECRET = process.env.SESSION_SECRET;
 if (!SESSION_SECRET) {
-  if (IS_PROD) {
+  if (IS_PROD && !IS_VERCEL) {
     console.error("Thiếu SESSION_SECRET. Hãy đặt một chuỗi ngẫu nhiên dài trong biến môi trường.");
     process.exit(1);
   }
   SESSION_SECRET = crypto.randomBytes(32).toString("hex");
-  console.warn("Chưa đặt SESSION_SECRET: dùng khóa tạm, phiên đăng nhập sẽ mất mỗi khi khởi động lại server.");
+  console.error(
+    IS_VERCEL
+      ? "CẢNH BÁO: Thiếu SESSION_SECRET trên Vercel! Đang dùng khóa tạm nên phiên đăng nhập sẽ bị mất giữa các lượt chạy. Hãy thêm SESSION_SECRET vào Environment Variables."
+      : "Chưa đặt SESSION_SECRET: dùng khóa tạm, phiên đăng nhập sẽ mất mỗi khi khởi động lại server."
+  );
 }
 
 /* ---------- Bảo mật HTTP ---------- */
@@ -147,7 +171,7 @@ app.post("/api/chat", requireAuth, csrfGuard, notBlocked, chatLimiter, async (re
     return res.status(400).json({ error: "Câu hỏi quá dài (tối đa 1000 ký tự)." });
   }
 
-  // Chuyển lịch sử sang định dạng của Gemini (vai "bot" -> "model"), chỉ giữ 12 tin gần nhất
+  // Giữ cấu trúc turns (vai "bot" -> "model") để khớp với hàm askStick trong src/ai.js, chỉ lấy 12 tin gần nhất
   const turns = [];
   let prevUser = "";
   if (Array.isArray(history)) {
@@ -186,7 +210,7 @@ app.post("/api/chat", requireAuth, csrfGuard, notBlocked, chatLimiter, async (re
     res.json({ reply, sources });
   } catch (err) {
     // Lỗi thật chỉ ghi ở server (không ghi nội dung câu hỏi), người dùng chỉ thấy câu thân thiện
-    console.error("Lỗi gọi Gemini:", err?.status, err?.message);
+    console.error("Lỗi gọi AI:", err?.status, err?.message);
     store.bump("errors");
 
     if (err?.status === 429) {
@@ -226,9 +250,13 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Có lỗi xảy ra, thử lại nhé." });
 });
 
-app.listen(PORT, () => {
-  console.log(`Stick đang chạy tại http://localhost:${PORT}`);
-  console.log(`Địa chỉ gốc cho đăng nhập: ${BASE_URL}`);
-  console.log(`Đăng nhập: Google ${configured("google") ? "✔" : "✘ (chưa cấu hình)"} | GitHub ${configured("github") ? "✔" : "✘ (chưa cấu hình)"}`);
-  console.log(MOCK ? "AI: chế độ GIẢ LẬP" : `AI: Gemini (${MODEL})`);
-});
+if (!IS_VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Stick đang chạy tại http://localhost:${PORT}`);
+    console.log(`Địa chỉ gốc cho đăng nhập: ${BASE_URL}`);
+    console.log(`Đăng nhập: Google ${configured("google") ? "✔" : "✘ (chưa cấu hình)"} | GitHub ${configured("github") ? "✔" : "✘ (chưa cấu hình)"}`);
+    console.log(MOCK ? "AI: chế độ GIẢ LẬP" : `AI: Groq (${MODEL})`);
+  });
+}
+
+export default app;
