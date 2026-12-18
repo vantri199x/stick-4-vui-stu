@@ -1,16 +1,28 @@
 import "dotenv/config";
-import { GoogleGenAI } from "@google/genai";
+import OpenAI from "openai";
 
-const apiKey = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+const apiKey = process.env.GROQ_API_KEY;
+const BASE_URL = process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1";
+const MODELS = (
+  process.env.GROQ_MODELS || "llama-3.3-70b-versatile,llama-3.1-8b-instant"
+)
+  .split(",")
+  .map((m) => m.trim())
+  .filter(Boolean);
 const MOCK = process.env.AI_MOCK === "true";
 
 if (!apiKey && !MOCK) {
-  console.error("Thiếu GEMINI_API_KEY trong file .env (hoặc đặt AI_MOCK=true)");
+  console.error("Thiếu GROQ_API_KEY trong file .env (hoặc đặt AI_MOCK=true)");
   process.exit(1);
 }
 
-const ai = MOCK ? null : new GoogleGenAI({ apiKey });
+const ai = MOCK
+  ? null
+  : new OpenAI({
+      baseURL: BASE_URL,
+      apiKey,
+      timeout: Number(process.env.AI_TIMEOUT_MS) || 40000,
+    });
 
 const T = "`"; // dấu huyền
 const F = T.repeat(3); // rào khối code
@@ -117,18 +129,44 @@ export async function askStick(turns, hits = []) {
         .join("\n\n---\n\n")
     : "(Không tìm thấy đoạn tài liệu nào liên quan đến câu hỏi này.)";
 
-  // Gắn tài liệu vào câu hỏi cuối cùng; các lượt trước giữ nguyên
+  // Gắn tài liệu vào câu hỏi cuối cùng; các lượt trước chuyển sang định dạng OpenAI/Groq
   const last = clean(turns[turns.length - 1].parts[0].text);
   const prompt = `<tai_lieu>\n${context}\n</tai_lieu>\n\nCâu hỏi của sinh viên: ${last}`;
-  const contents = [
-    ...turns.slice(0, -1),
-    { role: "user", parts: [{ text: prompt }] },
+
+  const history = turns.slice(0, -1).map((t) => ({
+    role: t.role === "model" ? "assistant" : "user",
+    content: t.parts?.[0]?.text || "",
+  }));
+
+  const messages = [
+    { role: "system", content: SYSTEM_PROMPT },
+    ...history,
+    { role: "user", content: prompt },
   ];
 
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents,
-    config: { systemInstruction: SYSTEM_PROMPT },
-  });
-  return response.text;
+  let lastError = null;
+
+  for (const model of MODELS) {
+    try {
+      console.log(`[AI] Đang gọi Groq model: ${model}...`);
+      const response = await ai.chat.completions.create({
+        model,
+        messages,
+      });
+
+      const text = response.choices?.[0]?.message?.content;
+      if (text) return text;
+    } catch (error) {
+      lastError = error;
+      console.error(`[AI] Lỗi model ${model} (${error.status || "Unknown"}):`, error.message);
+
+      if (error.status === 429 || error.status === 502 || error.status === 503) {
+        console.warn(`[AI] Chuyển sang model dự phòng tiếp theo...`);
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  throw lastError || new Error("Tất cả các model dự phòng đều thất bại.");
 }
