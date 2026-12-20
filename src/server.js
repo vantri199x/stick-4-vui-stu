@@ -76,6 +76,9 @@ app.use(
       directives: {
         // Ảnh đại diện lấy từ Google và GitHub
         "img-src": ["'self'", "data:", "https://*.googleusercontent.com", "https://avatars.githubusercontent.com"],
+        // Cho phép nạp Google Fonts và style nội tuyến của biểu đồ / ô nhập liệu
+        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
         // Chạy http://localhost thì tắt, để trình duyệt không ép tải file qua https
         "upgrade-insecure-requests": IS_PROD ? [] : null
       }

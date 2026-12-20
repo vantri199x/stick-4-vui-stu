@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trò chuyện với Stick – C &amp; DSA</title>
+  <title>Phòng đọc Stick – Trợ lý Học thuật C &amp; DSA</title>
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script src="theme.js"></script>
   <link rel="stylesheet" href="mc-theme.css" />
@@ -20,37 +20,25 @@
 <body>
   <div class="app">
 
-    <!-- Thanh bên: Dark Spruce / Inventory Panel -->
+    <!-- Sidebar trái: Mục lục & Hồ sơ phòng đọc -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar__head">
         <a href="/" class="brand-logo" aria-label="Stick Trang chủ">
           <span class="brand-logo__mark" aria-hidden="true">
-            <svg class="px-icon" viewBox="0 0 16 16" width="22" height="22">
-              <rect x="11" y="2" width="3" height="3" fill="#D49B54"/>
-              <rect x="10" y="3" width="3" height="3" fill="#B87D42"/>
-              <rect x="8" y="5" width="3" height="3" fill="#8E5A2B"/>
-              <rect x="7" y="6" width="3" height="3" fill="#D49B54"/>
-              <rect x="5" y="8" width="3" height="3" fill="#B87D42"/>
-              <rect x="4" y="9" width="3" height="3" fill="#8E5A2B"/>
-              <rect x="2" y="11" width="3" height="3" fill="#5C3818"/>
-              <rect x="12" y="2" width="1" height="1" fill="#F2BF3C"/>
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
           </span>
-          <span class="brand-logo__text">Stick<span>.</span></span>
+          <span class="brand-logo__text">STICK<span>.</span></span>
         </a>
         <button type="button" class="sidebar__close" id="sidebar-close" aria-label="Đóng danh sách hội thoại">×</button>
       </div>
 
       <button type="button" class="btn-new" id="new-chat">
-        <svg class="px-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <rect x="2" y="2" width="9" height="12" fill="#FCF6E3"/>
-          <rect x="3" y="3" width="7" height="10" fill="#E6D5AC"/>
-          <rect x="4" y="5" width="5" height="1" fill="#4E9A31"/>
-          <rect x="4" y="7" width="4" height="1" fill="#554F3E"/>
-          <rect x="11" y="4" width="2" height="8" fill="#B88414"/>
-          <rect x="13" y="3" width="2" height="3" fill="#FFFFFF"/>
+        <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
         </svg>
-        <span>+ Cuộc trò chuyện mới</span>
+        <span>Cuộc trò chuyện mới</span>
       </button>
 
       <div class="history-label">Túi hội thoại</div>
@@ -59,71 +47,41 @@
       <div class="user" id="user" hidden></div>
 
       <div class="sidebar__foot">
-        <a href="/" class="foot-link">
-          <svg class="px-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <rect x="4" y="1" width="8" height="14" fill="#8E5A2B"/>
-            <rect x="5" y="2" width="6" height="12" fill="#B87D42"/>
-            <rect x="6" y="3" width="2" height="3" fill="#243521"/>
-            <rect x="9" y="3" width="1" height="3" fill="#243521"/>
-            <rect x="9" y="8" width="2" height="1" fill="#F2BF3C"/>
-          </svg>
-          <span>← Trang chủ</span>
-        </a>
-        <button type="button" id="clear-all" class="foot-clear">
-          <svg class="px-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <rect x="3" y="3" width="10" height="2" fill="#D9483E"/>
-            <rect x="6" y="1" width="4" height="2" fill="#D9483E"/>
-            <rect x="4" y="5" width="8" height="9" fill="#8A94A6"/>
-            <rect x="6" y="7" width="1" height="5" fill="#1B1D24"/>
-            <rect x="9" y="7" width="1" height="5" fill="#1B1D24"/>
-          </svg>
-          <span>Xóa tất cả</span>
-        </button>
+        <a href="/" class="foot-link">← Trang chủ</a>
+        <button type="button" id="clear-all" class="foot-clear">Xóa tất cả</button>
       </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
-    <!-- Khu vực chính -->
+    <!-- Khu vực phòng đọc & hỏi đáp chính -->
     <main class="main">
       <header class="topbar">
         <button type="button" class="menu-btn" id="menu-btn" aria-label="Mở danh sách hội thoại">
-          <svg class="px-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
-            <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
-            <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
-            <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
+
         <div class="topbar__title">
-          <span>Stick · Trợ lý C &amp; DSA</span>
+          <span class="topbar__brand">Stick</span>
+          <span class="topbar__sep" aria-hidden="true">·</span>
+          <span class="topbar__sub">Trợ lý C &amp; DSA</span>
         </div>
+
         <div class="topbar__actions">
           <span class="status-pill" id="status-pill" aria-live="polite">
             <span class="status-pill__dot" aria-hidden="true"></span>
             <span id="status-text">Sẵn sàng</span>
           </span>
           <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện Sáng hoặc Tối" aria-pressed="false">
-            <svg class="px-icon" data-theme-icon="moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <rect x="6" y="2" width="4" height="2" fill="#2A251B"/>
-              <rect x="4" y="4" width="3" height="2" fill="#2A251B"/>
-              <rect x="3" y="6" width="3" height="4" fill="#2A251B"/>
-              <rect x="4" y="10" width="3" height="2" fill="#2A251B"/>
-              <rect x="6" y="12" width="5" height="2" fill="#2A251B"/>
-              <rect x="10" y="10" width="3" height="2" fill="#2A251B"/>
-              <rect x="7" y="3" width="2" height="2" fill="#F2BF3C"/>
-              <rect x="5" y="5" width="2" height="5" fill="#F2BF3C"/>
-              <rect x="7" y="11" width="4" height="2" fill="#F2BF3C"/>
+            <svg class="ui-icon" data-theme-icon="moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
-            <svg class="px-icon" data-theme-icon="sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" hidden>
-              <rect x="7" y="1" width="2" height="2" fill="#F5C542"/>
-              <rect x="7" y="13" width="2" height="2" fill="#F5C542"/>
-              <rect x="1" y="7" width="2" height="2" fill="#F5C542"/>
-              <rect x="13" y="7" width="2" height="2" fill="#F5C542"/>
-              <rect x="3" y="3" width="2" height="2" fill="#F5C542"/>
-              <rect x="11" y="3" width="2" height="2" fill="#F5C542"/>
-              <rect x="3" y="11" width="2" height="2" fill="#F5C542"/>
-              <rect x="11" y="11" width="2" height="2" fill="#F5C542"/>
-              <rect x="5" y="5" width="6" height="6" fill="#F2BF3C"/>
-              <rect x="6" y="6" width="4" height="4" fill="#FFF3B0"/>
+            <svg class="ui-icon" data-theme-icon="sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
             <span class="theme-toggle__label" data-theme-label>Tối</span>
           </button>
@@ -132,41 +90,36 @@
 
       <div class="scroll" id="scroll">
         <section class="welcome" id="welcome">
-          <div class="welcome__mascot" aria-hidden="true">
-            <svg class="px-icon" viewBox="0 0 16 16" width="44" height="44">
-              <rect width="16" height="16" fill="#243521"/>
-              <rect x="0" y="0" width="16" height="2" fill="#4E9A31"/>
-              <rect x="11" y="3" width="2" height="2" fill="#D49B54"/>
-              <rect x="10" y="4" width="2" height="2" fill="#B87D42"/>
-              <rect x="9" y="5" width="2" height="2" fill="#8E5A2B"/>
-              <rect x="8" y="6" width="2" height="2" fill="#D49B54"/>
-              <rect x="7" y="7" width="2" height="2" fill="#B87D42"/>
-              <rect x="6" y="8" width="2" height="2" fill="#8E5A2B"/>
-              <rect x="5" y="9" width="2" height="2" fill="#B87D42"/>
-              <rect x="4" y="10" width="2" height="2" fill="#8E5A2B"/>
-              <rect x="3" y="11" width="2" height="2" fill="#5C3818"/>
-              <rect x="12" y="3" width="1" height="1" fill="#F2BF3C"/>
+          <div class="welcome__emblem" aria-hidden="true">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M9 7h6M9 11h4" />
             </svg>
           </div>
+          <p class="welcome__kicker">Thư viện Học liệu Số · Lập trình C &amp; Giải thuật</p>
           <h1>Xin chào, mình là <span>Stick</span></h1>
-          <p>Hỏi mình bất cứ điều gì về lập trình C và cấu trúc dữ liệu &amp; giải thuật.</p>
+          <div class="welcome__rule" aria-hidden="true"></div>
+          <p class="welcome__desc">
+            Tra cứu khái niệm, giải thích mã nguồn C, phân tích cấu trúc dữ liệu &amp; độ phức tạp thuật toán có đối chiếu trích dẫn trực tiếp từ giáo trình.
+          </p>
 
-          <div class="hotbar-label">Chọn nhanh câu hỏi gợi ý (Hotbar)</div>
+          <div class="hotbar-label">Chủ đề gợi ý từ giáo trình</div>
           <div class="chips">
             <button type="button" class="chip" data-prompt="Bài toán tháp Hà Nội trong DSA">
-              <span class="chip__slot" aria-hidden="true">[1]</span>
+              <span class="chip__slot" aria-hidden="true">01</span>
               <span class="chip__text">Bài toán tháp Hà Nội trong DSA</span>
             </button>
             <button type="button" class="chip" data-prompt="Con trỏ và cấp phát động trong C">
-              <span class="chip__slot" aria-hidden="true">[2]</span>
+              <span class="chip__slot" aria-hidden="true">02</span>
               <span class="chip__text">Con trỏ và cấp phát động trong C</span>
             </button>
             <button type="button" class="chip" data-prompt="So sánh Quick Sort và Merge Sort">
-              <span class="chip__slot" aria-hidden="true">[3]</span>
+              <span class="chip__slot" aria-hidden="true">03</span>
               <span class="chip__text">So sánh Quick Sort và Merge Sort</span>
             </button>
             <button type="button" class="chip" data-prompt="Cài đặt danh sách liên kết đơn">
-              <span class="chip__slot" aria-hidden="true">[4]</span>
+              <span class="chip__slot" aria-hidden="true">04</span>
               <span class="chip__text">Cài đặt danh sách liên kết đơn</span>
             </button>
           </div>
@@ -178,41 +131,35 @@
       <div class="composer-wrap">
         <form class="composer" id="composer">
           <textarea id="input" rows="1" maxlength="1000"
-                    placeholder="Nhập câu hỏi cho Stick..." aria-label="Câu hỏi"></textarea>
+                    placeholder="Đặt câu hỏi về ngôn ngữ C hoặc cấu trúc dữ liệu &amp; giải thuật..." aria-label="Câu hỏi"></textarea>
           <button type="submit" id="send" aria-label="Gửi" disabled>
-            <svg class="px-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
-              <rect x="7" y="4" width="2" height="10" fill="currentColor"/>
-              <rect x="5" y="5" width="2" height="2" fill="currentColor"/>
-              <rect x="9" y="5" width="2" height="2" fill="currentColor"/>
-              <rect x="3" y="7" width="2" height="2" fill="currentColor"/>
-              <rect x="11" y="7" width="2" height="2" fill="currentColor"/>
-              <rect x="7" y="2" width="2" height="2" fill="currentColor"/>
+            <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="19" x2="12" y2="5" />
+              <polyline points="5 12 12 5 19 12" />
             </svg>
           </button>
         </form>
-        <p class="disclaimer">Stick là AI và có thể trả lời sai. Hãy đối chiếu với giáo trình. Đừng nhập thông tin cá nhân.</p>
+        <p class="disclaimer">Stick là AI hỗ trợ học tập và có thể sai sót. Hãy luôn đối chiếu với giáo trình chính thức và không nhập thông tin cá nhân.</p>
       </div>
     </main>
   </div>
 
-  <!-- Modal xác nhận phong cách menu Minecraft -->
+  <!-- Hộp thoại xác nhận xóa toàn bộ lịch sử -->
   <div class="mc-modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
     <div class="mc-modal__backdrop" id="confirm-backdrop"></div>
     <div class="mc-modal__panel mc-box">
       <div class="mc-modal__head">
-        <svg class="px-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
-          <rect x="2" y="2" width="12" height="12" fill="#C93B32"/>
-          <rect x="4" y="4" width="8" height="8" fill="#FCE4E1"/>
-          <rect x="5" y="5" width="2" height="2" fill="#C93B32"/>
-          <rect x="9" y="5" width="2" height="2" fill="#C93B32"/>
-          <rect x="7" y="7" width="2" height="2" fill="#C93B32"/>
-          <rect x="5" y="9" width="2" height="2" fill="#C93B32"/>
-          <rect x="9" y="9" width="2" height="2" fill="#C93B32"/>
-        </svg>
-        <h2 id="confirm-title">Xóa toàn bộ lịch sử?</h2>
+        <span class="mc-modal__icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </span>
+        <h2 id="confirm-title">Xóa toàn bộ lịch sử hội thoại?</h2>
       </div>
       <p class="mc-modal__desc">
-        Tất cả cuộc trò chuyện của tài khoản này trên trình duyệt sẽ bị xóa và không thể khôi phục.
+        Tất cả cuộc trò chuyện của tài khoản này lưu trên trình duyệt sẽ bị xóa vĩnh viễn và không thể khôi phục.
       </p>
       <div class="mc-modal__actions">
         <button type="button" class="mc-btn mc-btn--stone" id="confirm-cancel">Hủy bỏ</button>
