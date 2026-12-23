@@ -807,6 +807,23 @@ async function init() {
   chats = loadChats();
   renderUser(me);
   renderAll();
+
+  // Nhận câu hỏi mẫu từ trang Hướng dẫn (`chat.html?q=...` hoặc `sessionStorage` sau khi đăng nhập OAuth)
+  let prefill = new URLSearchParams(location.search).get("q");
+  try {
+    const savedPrefill = sessionStorage.getItem("stick.prefill");
+    if (savedPrefill) {
+      sessionStorage.removeItem("stick.prefill");
+      if (!prefill) prefill = savedPrefill;
+    }
+  } catch { /* ignore */ }
+  if (prefill && prefill.trim()) {
+    currentId = null;
+    renderAll();
+    el.input.value = prefill.trim().slice(0, 1000);
+    history.replaceState(null, "", location.pathname);
+  }
+
   autosize();
   el.input.focus();
 }

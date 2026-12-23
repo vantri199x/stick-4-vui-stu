@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Stick · Trang Hướng dẫn sử dụng cho Bạn đọc mới (`guide.html`)
+   Đồng bộ hệ thống thiết kế Classic Academic & Digital Library (`mc-theme.css`)
+   ========================================================================== */
+
+.guide-hero {
+  padding: 54px 0 46px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-hero__inner {
+  max-width: 780px;
+}
+
+.guide-hero h1 {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--text);
+}
+
+.guide-hero h1 span {
+  color: var(--primary-ink);
+}
+
+.guide-hero__desc {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+}
+
+.guide-hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.guide-badge b {
+  font-family: var(--font-mono);
+  color: var(--primary-ink);
+}
+
+/* --- Bố cục 2 cột: Mục lục dính bên trái + Nội dung hướng dẫn bên phải --- */
+.guide-wrap {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 38px;
+  padding: 44px 0 72px;
+  align-items: start;
+}
+
+.guide-toc {
+  position: sticky;
+  top: 84px;
+  padding: 18px 16px;
+}
+
+.guide-toc__title {
+  display: block;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.guide-toc__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guide-toc__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.guide-toc__link:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--primary-ink);
+}
+
+.guide-toc__link.is-active {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+
+.guide-toc__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+/* --- Cột nội dung chính --- */
+.guide-content {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  min-width: 0;
+}
+
+.guide-sec {
+  scroll-margin-top: 86px;
+}
+
+.guide-sec__head {
+  margin-bottom: 18px;
+}
+
+.guide-sec__kicker {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.guide-sec h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.guide-sec__lead {
+  margin-top: 6px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* --- Phần 1: 4 bước khởi đầu nhanh --- */
+.quick-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.q-step {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.q-step__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.q-step__num {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.q-step h3 {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+
+.q-step p {
+  font-size: 0.89rem;
+  line-height: 1.64;
+  color: var(--text-secondary);
+}
+
+/* --- Phần 2: Cách đặt câu hỏi hiệu quả (Nên vs Không nên) --- */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.compare-card {
+  padding: 20px 22px;
+}
+
+.compare-card--good {
+  border-top: 3px solid var(--status-ok);
+}
+
+.compare-card--bad {
+  border-top: 3px solid var(--status-err);
+}
+
+.compare-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.compare-card--good .compare-card__tag {
+  background: var(--status-ok-bg);
+  border: 1px solid var(--status-ok-border);
+  color: var(--status-ok);
+}
+
+.compare-card--bad .compare-card__tag {
+  background: var(--status-err-bg);
+  border: 1px solid var(--status-err-border);
+  color: var(--status-err);
+}
+
+.compare-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.compare-list li {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.compare-list strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+/* --- Thư viện câu hỏi mẫu bấm thử ngay --- */
+.prompt-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.prompt-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.prompt-card:hover {
+  border-color: var(--primary-border);
+}
+
+.prompt-card__cat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.prompt-card__quote {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: var(--text);
+}
+
+.prompt-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface-subtle);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.btn-mini:hover {
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  background: var(--primary-soft);
+}
+
+.btn-mini--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FAF7F2;
+}
+
+.btn-mini--primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #FAF7F2;
+}
+
+[data-theme="dark"] .btn-mini--primary {
+  background: #2D6A4F;
+  border-color: #40916C;
+}
+
+/* --- Phần 3: Giải phẫu một câu trả lời của Stick --- */
+.anatomy-card {
+  overflow: hidden;
+  border-top: 2px solid var(--primary);
+}
+
+.anatomy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.anatomy-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.anatomy-row {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.anatomy-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.anatomy-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.anatomy-label__badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.anatomy-label span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.anatomy-sample {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.anatomy-sample code:not(pre code) {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inline-code);
+  color: var(--primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Hộp Quiz thử tương tác ngay trên trang hướng dẫn */
+.guide-quiz {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+}
+
+.guide-quiz__q {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.guide-quiz__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.guide-quiz__opt {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.83rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.guide-quiz__opt:hover {
+  border-color: var(--primary);
+}
+
+.guide-quiz__opt.is-correct {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok);
+  font-weight: 600;
+}
+
+.guide-quiz__opt.is-wrong {
+  background: var(--status-err-bg);
+  border-color: var(--status-err-border);
+  color: var(--status-err);
+}
+
+.guide-quiz__explain {
+  margin-top: 10px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+/* --- Phần 4: Phím tắt & Thao tác tiện lợi --- */
+.kbd-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* --- Phần 5: FAQ (Câu hỏi thường gặp cho người mới) --- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 20px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.14s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  background: var(--bg-surface-subtle);
+}
+
+.faq-item__icon {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--accent);
+  transition: transform 0.18s ease;
+}
+
+.faq-item[open] .faq-item__icon {
+  transform: rotate(45deg);
+}
+
+.faq-item__body {
+  padding: 0 20px 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+.faq-item__body code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inline-code);
+  color: var(--primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* --- Hộp kêu gọi bắt đầu ở cuối trang --- */
+.guide-cta {
+  padding: 24px 26px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.guide-cta h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.guide-cta p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 920px) {
+  .guide-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .guide-toc {
+    position: static;
+  }
+  .guide-toc__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 680px) {
+  .quick-steps,
+  .compare-grid,
+  .prompt-cards,
+  .guide-quiz__opts {
+    grid-template-columns: 1fr;
+  }
+  .anatomy-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

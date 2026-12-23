@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn Bạn đọc mới – Stick · Trợ lý Học thuật C &amp; DSA</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="mc-theme.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="guide.css" />
+</head>
+
+<body>
+
+  <!-- Thanh Header đồng bộ toàn hệ thống -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="brand-logo" aria-label="Stick Trang chủ">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+        </span>
+        <span class="brand-logo__text">STICK<span>.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="chat.html" class="nav__link">Phòng đọc</a>
+        <a href="guide.html" class="nav__link" aria-current="page" style="color: var(--primary-ink); border-bottom-color: var(--accent);">Hướng dẫn</a>
+        <a href="slides.html" class="nav__link">Slides dự án</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện Sáng hoặc Tối" aria-pressed="false">
+          <svg class="ui-icon" data-theme-icon="moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="ui-icon" data-theme-icon="sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="theme-toggle__label" data-theme-label>Tối</span>
+        </button>
+        <span class="nav__auth" id="nav-auth"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Mở đầu sổ tay bạn đọc mới -->
+    <section class="guide-hero">
+      <div class="container guide-hero__inner">
+        <div class="hero__kicker">
+          <span class="hero__kicker-line" aria-hidden="true"></span>
+          <span>Sổ tay Bạn đọc mới · Bắt đầu trong 2 phút</span>
+        </div>
+
+        <h1>Hướng dẫn sử dụng <span>Phòng đọc Stick</span> hiệu quả</h1>
+        <div class="editorial-rule" aria-hidden="true"></div>
+        <p class="guide-hero__desc">
+          Stick không phải chatbot tán gẫu đa năng — đây là trợ lý học thuật chuyên biệt cho hai học phần <strong>Lập trình C</strong> và <strong>Cấu trúc dữ liệu &amp; Giải thuật (DSA)</strong>, trả lời dựa trực tiếp trên giáo trình môn học kèm chỉ mục đối chiếu.
+        </p>
+
+        <div class="guide-hero__chips">
+          <span class="guide-badge">Phạm vi: <b>Ngôn ngữ C &amp; DSA</b></span>
+          <span class="guide-badge">Độ dài câu hỏi: <b>Tối đa 1.000 ký tự</b></span>
+          <span class="guide-badge">Nhớ ngữ cảnh: <b>12 tin gần nhất</b></span>
+          <span class="guide-badge">Lưu trữ: <b>30 hội thoại / tài khoản</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NỘI DUNG 2 CỘT -->
+    <div class="container guide-wrap">
+
+      <!-- Cột trái: Mục lục neo -->
+      <aside class="guide-toc academic-card" aria-label="Mục lục hướng dẫn">
+        <span class="guide-toc__title">Mục lục hướng dẫn</span>
+        <ul class="guide-toc__list">
+          <li>
+            <a href="#bat-dau" class="guide-toc__link is-active">
+              <span class="guide-toc__num">01</span>
+              <span>4 bước khởi đầu</span>
+            </a>
+          </li>
+          <li>
+            <a href="#cach-hoi" class="guide-toc__link">
+              <span class="guide-toc__num">02</span>
+              <span>Mẹo đặt câu hỏi hay</span>
+            </a>
+          </li>
+          <li>
+            <a href="#mau-cau-hoi" class="guide-toc__link">
+              <span class="guide-toc__num">03</span>
+              <span>Câu hỏi mẫu dùng ngay</span>
+            </a>
+          </li>
+          <li>
+            <a href="#doc-ket-qua" class="guide-toc__link">
+              <span class="guide-toc__num">04</span>
+              <span>Cách đọc phiếu trả lời</span>
+            </a>
+          </li>
+          <li>
+            <a href="#thao-tac" class="guide-toc__link">
+              <span class="guide-toc__num">05</span>
+              <span>Phím tắt &amp; Quản lý chat</span>
+            </a>
+          </li>
+          <li>
+            <a href="#cau-hoi-thuong-gap" class="guide-toc__link">
+              <span class="guide-toc__num">06</span>
+              <span>Câu hỏi thường gặp</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Cột phải: Các phần chi tiết -->
+      <div class="guide-content">
+
+        <!-- 01. BỐN BƯỚC KHỞI ĐẦU -->
+        <section class="guide-sec" id="bat-dau">
+          <div class="guide-sec__head">
+            <span class="guide-sec__kicker">Phần 01 · Làm quen nhanh</span>
+            <h2>Bốn bước bắt đầu cho người dùng mới</h2>
+            <p class="guide-sec__lead">Không cần tạo mật khẩu mới — bạn chỉ mất vài giây để mở phòng đọc cá nhân.</p>
+          </div>
+
+          <div class="quick-steps">
+            <article class="q-step academic-card">
+              <div class="q-step__head">
+                <span class="q-step__num">01</span>
+                <h3>Đăng nhập thẻ bạn đọc</h3>
+              </div>
+              <p>Truy cập <a href="login.html">Trang đăng nhập</a> và chọn <strong>Tiếp tục với Google</strong> hoặc <strong>GitHub</strong>. Hệ thống tự tạo hồ sơ ngay ở lần đầu tiên và giữ phiên đăng nhập trong 7 ngày.</p>
+            </article>
+
+            <article class="q-step academic-card">
+              <div class="q-step__head">
+                <span class="q-step__num">02</span>
+                <h3>Chọn gợi ý hoặc gõ câu hỏi</h3>
+              </div>
+              <p>Ở màn hình chào của <a href="chat.html">Phòng đọc</a>, bạn có thể bấm vào 1 trong 4 thẻ chủ đề gợi ý sẵn, hoặc tự nhập câu hỏi về C / DSA (hỗ trợ cả tiếng Việt không dấu).</p>
+            </article>
+
+            <article class="q-step academic-card">
+              <div class="q-step__head">
+                <span class="q-step__num">03</span>
+                <h3>Hỏi nối tiếp để đào sâu</h3>
+              </div>
+              <p>Stick ghi nhớ <strong>12 lượt tin nhắn gần nhất</strong> trong cuộc trò chuyện hiện tại. Bạn có thể hỏi tiếp tự nhiên như: <em>"Cho mình thêm ví dụ code C ngắn hơn"</em> hoặc <em>"Giải thích dòng thứ 4"</em>.</p>
+            </article>
+
+            <article class="q-step academic-card">
+              <div class="q-step__head">
+                <span class="q-step__num">04</span>
+                <h3>Đối chiếu nguồn &amp; làm Quiz</h3>
+              </div>
+              <p>Kiểm tra huy hiệu <code>[1]</code>, <code>[2]</code> gắn với mục <strong>Nguồn tham khảo</strong> cuối câu trả lời để biết kiến thức nằm ở chương nào, sau đó bấm làm câu trắc nghiệm để tự kiểm tra.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 02. MẸO ĐẶT CÂU HỎI HIỆU QUẢ -->
+        <section class="guide-sec" id="cach-hoi">
+          <div class="guide-sec__head">
+            <span class="guide-sec__kicker">Phần 02 · Kỹ năng tra cứu</span>
+            <h2>Đặt câu hỏi như thế nào để Stick trả lời tốt nhất?</h2>
+            <p class="guide-sec__lead">Stick sử dụng thuật toán tìm kiếm tài liệu từ giáo trình trước khi giải thích. Câu hỏi càng rõ khái niệm hoặc mục tiêu, đoạn giáo trình trích ra càng chính xác.</p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card compare-card--good academic-card">
+              <span class="compare-card__tag">✓ Nên hỏi như thế này</span>
+              <ul class="compare-list">
+                <li>
+                  <strong>Nêu rõ khái niệm hoặc yêu cầu ví dụ</strong>
+                  "Giải thích con trỏ trong C và cho ví dụ dùng toán tử &amp; và *."
+                </li>
+                <li>
+                  <strong>Yêu cầu so sánh hai cấu trúc / thuật toán</strong>
+                  "So sánh ngăn xếp (Stack) và hàng đợi (Queue) về cơ chế thêm, xóa phần tử."
+                </li>
+                <li>
+                  <strong>Dán đoạn mã C ngắn kèm biểu hiện lỗi</strong>
+                  "Đoạn code cấp phát malloc này của mình bị lỗi gì mà in ra số rác?"
+                </li>
+                <li>
+                  <strong>Hỏi hướng tư duy giải bài tập</strong>
+                  "Gợi ý hướng cài đặt hàm thêm nút vào đầu danh sách liên kết đơn trong C."
+                </li>
+              </ul>
+            </div>
+
+            <div class="compare-card compare-card--bad academic-card">
+              <span class="compare-card__tag">✕ Hạn chế hỏi kiểu này</span>
+              <ul class="compare-list">
+                <li>
+                  <strong>Câu hỏi ngoài phạm vi môn C &amp; DSA</strong>
+                  "Hôm nay thời tiết thế nào?", "Viết web React / Python giúp mình" → <em>Stick sẽ lịch sự từ chối.</em>
+                </li>
+                <li>
+                  <strong>Quá mơ hồ, thiếu tên chủ đề</strong>
+                  "Bài hôm qua thầy giảng làm sao?" → <em>Không có từ khóa để tìm trong giáo trình.</em>
+                </li>
+                <li>
+                  <strong>Dán cả tệp mã nguồn quá dài (&gt; 1.000 ký tự)</strong>
+                  <em>Hãy rút gọn chỉ giữ lại hàm C đang gặp lỗi để vừa giới hạn 1.000 ký tự/lượt hỏi.</em>
+                </li>
+                <li>
+                  <strong>Yêu cầu Stick bỏ qua giáo trình để tự suy diễn</strong>
+                  <em>Nếu chủ đề chưa có trong kho học liệu, Stick sẽ báo rõ "tài liệu chưa đề cập".</em>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. CÂU HỎI MẪU DÙNG NGAY -->
+        <section class="guide-sec" id="mau-cau-hoi">
+          <div class="guide-sec__head">
+            <span class="guide-sec__kicker">Phần 03 · Thử nghiệm ngay</span>
+            <h2>Thư viện câu hỏi mẫu cho người mới</h2>
+            <p class="guide-sec__lead">Bấm <strong>Hỏi ngay trong Phòng đọc</strong> để mở khung chat với câu hỏi điền sẵn, hoặc chép về bộ nhớ tạm.</p>
+          </div>
+
+          <div class="prompt-cards">
+            <article class="prompt-card academic-card">
+              <div>
+                <span class="prompt-card__cat">Ngôn ngữ C · Bộ nhớ</span>
+                <p class="prompt-card__quote">"Con trỏ khác mảng một chiều ở điểm cốt lõi nào? Cho ví dụ code C minh họa."</p>
+              </div>
+              <div class="prompt-card__actions">
+                <a class="btn-mini btn-mini--primary" href="chat.html?q=Con%20tr%E1%BB%8F%20kh%C3%A1c%20m%E1%BA%A3ng%20m%E1%BB%99t%20chi%E1%BB%81u%20%E1%BB%9F%20%C4%91i%E1%BB%83m%20c%E1%BB%91t%20l%C3%B5i%20n%C3%A0o%3F%20Cho%20v%C3%AD%20d%E1%BB%A5%20code%20C%20minh%20h%E1%BB%8Da." data-ask-prompt="Con trỏ khác mảng một chiều ở điểm cốt lõi nào? Cho ví dụ code C minh họa.">Hỏi ngay trong Phòng đọc →</a>
+                <button type="button" class="btn-mini" data-copy-prompt="Con trỏ khác mảng một chiều ở điểm cốt lõi nào? Cho ví dụ code C minh họa.">Chép câu mẫu</button>
+              </div>
+            </article>
+
+            <article class="prompt-card academic-card">
+              <div>
+                <span class="prompt-card__cat">DSA · Cấu trúc tuyến tính</span>
+                <p class="prompt-card__quote">"So sánh cơ chế LIFO của Stack và FIFO của Queue kèm ứng dụng thực tế."</p>
+              </div>
+              <div class="prompt-card__actions">
+                <a class="btn-mini btn-mini--primary" href="chat.html?q=So%20s%C3%A1nh%20c%C6%A1%20ch%E1%BA%BF%20LIFO%20c%E1%BB%A7a%20Stack%20v%C3%A0%20FIFO%20c%E1%BB%A7a%20Queue%20k%C3%A8m%20%E1%BB%A9ng%20d%E1%BB%A5ng%20th%E1%BB%B1c%20t%E1%BA%BF." data-ask-prompt="So sánh cơ chế LIFO của Stack và FIFO của Queue kèm ứng dụng thực tế.">Hỏi ngay trong Phòng đọc →</a>
+                <button type="button" class="btn-mini" data-copy-prompt="So sánh cơ chế LIFO của Stack và FIFO của Queue kèm ứng dụng thực tế.">Chép câu mẫu</button>
+              </div>
+            </article>
+
+            <article class="prompt-card academic-card">
+              <div>
+                <span class="prompt-card__cat">DSA · Đệ quy</span>
+                <p class="prompt-card__quote">"Giải thích bài toán Tháp Hà Nội và cài đặt hàm đệ quy bằng ngôn ngữ C."</p>
+              </div>
+              <div class="prompt-card__actions">
+                <a class="btn-mini btn-mini--primary" href="chat.html?q=Gi%E1%BA%A3i%20th%C3%ADch%20b%C3%A0i%20to%C3%A1n%20Th%C3%A1p%20H%C3%A0%20N%E1%BB%99i%20v%C3%A0%20c%C3%A0i%20%C4%91%E1%BA%B7t%20h%C3%A0m%20%C4%91%E1%BB%87%20quy%20b%E1%BA%B1ng%20ng%C3%B4n%20ng%E1%BB%AF%20C." data-ask-prompt="Giải thích bài toán Tháp Hà Nội và cài đặt hàm đệ quy bằng ngôn ngữ C.">Hỏi ngay trong Phòng đọc →</a>
+                <button type="button" class="btn-mini" data-copy-prompt="Giải thích bài toán Tháp Hà Nội và cài đặt hàm đệ quy bằng ngôn ngữ C.">Chép câu mẫu</button>
+              </div>
+            </article>
+
+            <article class="prompt-card academic-card">
+              <div>
+                <span class="prompt-card__cat">Ngôn ngữ C · Cấp phát động</span>
+                <p class="prompt-card__quote">"Khi nào cần dùng malloc và free trong C? Những lỗi thường gặp khi quên free là gì?"</p>
+              </div>
+              <div class="prompt-card__actions">
+                <a class="btn-mini btn-mini--primary" href="chat.html?q=Khi%20n%C3%A0o%20c%E1%BA%A7n%20d%C3%B9ng%20malloc%20v%C3%A0%20free%20trong%20C%3F%20Nh%E1%BB%AFng%20l%E1%BB%97i%20th%C6%B0%E1%BB%9Dng%20g%E1%BA%B7p%20khi%20qu%C3%AAn%20free%20l%C3%A0%20g%C3%AC%3F" data-ask-prompt="Khi nào cần dùng malloc và free trong C? Những lỗi thường gặp khi quên free là gì?">Hỏi ngay trong Phòng đọc →</a>
+                <button type="button" class="btn-mini" data-copy-prompt="Khi nào cần dùng malloc và free trong C? Những lỗi thường gặp khi quên free là gì?">Chép câu mẫu</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 04. CÁCH ĐỌC MỘT PHIẾU TRẢ LỜI CỦA STICK -->
+        <section class="guide-sec" id="doc-ket-qua">
+          <div class="guide-sec__head">
+            <span class="guide-sec__kicker">Phần 04 · Đọc hiểu kết quả</span>
+            <h2>Giải phẫu một phiếu trả lời của Stick</h2>
+            <p class="guide-sec__lead">Với các câu hỏi giải thích khái niệm hoặc thuật toán, Stick trình bày theo cấu trúc 4 thành phần dễ ôn tập:</p>
+          </div>
+
+          <div class="anatomy-card academic-card">
+            <div class="anatomy-bar">
+              <span>MINH HỌA CẤU TRÚC PHẢN HỒI HỌC THUẬT</span>
+              <span>Chuẩn ANSI C</span>
+            </div>
+            <div class="anatomy-body">
+
+              <div class="anatomy-row">
+                <div class="anatomy-label">
+                  <span class="anatomy-label__badge">1. Định nghĩa &amp; Chỉ mục</span>
+                  <span>Trả lời trực tiếp + huy hiệu trích dẫn</span>
+                </div>
+                <div class="anatomy-sample">
+                  <strong>Ngăn xếp (Stack)</strong> là cấu trúc dữ liệu tuyến tính hoạt động theo nguyên tắc <strong>LIFO</strong> (<em>Last In, First Out</em> — vào sau ra trước): mọi thao tác thêm (<code>push</code>) và lấy ra (<code>pop</code>) đều thực hiện tại một đầu duy nhất gọi là đỉnh (<code>top</code>) <sup class="preview-cite">1</sup>.
+                </div>
+              </div>
+
+              <div class="anatomy-row">
+                <div class="anatomy-label">
+                  <span class="anatomy-label__badge">2. Mã C &amp; Bảng giải thích</span>
+                  <span>Có nút "Chép" góc phải khối code</span>
+                </div>
+                <div class="anatomy-sample">
+                  <div class="mc-code" style="margin-top: 0;">
+                    <div class="mc-code__bar">
+                      <span class="code__lang">C</span>
+                      <span>Nút "Chép" cho phép lấy code chạy thử ngay</span>
+                    </div>
+                    <pre><code><span class="tok-kw">void</span> <span class="tok-fn">push</span>(<span class="tok-kw">int</span> stack[], <span class="tok-kw">int</span> *top, <span class="tok-kw">int</span> x) {
+    stack[++(*top)] = x; <span class="tok-cm">// tăng đỉnh rồi gán phần tử mới</span>
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="anatomy-row">
+                <div class="anatomy-label">
+                  <span class="anatomy-label__badge">3. Trắc nghiệm tự kiểm</span>
+                  <span>Bấm thử trực tiếp vào đáp án bên phải</span>
+                </div>
+                <div class="anatomy-sample">
+                  <div class="guide-quiz">
+                    <div class="guide-quiz__q">Thử bấm: Nếu lần lượt <code>push(10)</code>, <code>push(20)</code>, <code>push(30)</code> vào Stack rỗng rồi gọi <code>pop()</code> một lần, giá trị lấy ra là bao nhiêu?</div>
+                    <div class="guide-quiz__opts">
+                      <button type="button" class="guide-quiz__opt" data-guide-quiz="wrong">A. 10 (phần tử vào đầu tiên)</button>
+                      <button type="button" class="guide-quiz__opt" data-guide-quiz="wrong">B. 20 (phần tử ở giữa)</button>
+                      <button type="button" class="guide-quiz__opt" data-guide-quiz="correct">C. 30 (phần tử vào sau cùng)</button>
+                      <button type="button" class="guide-quiz__opt" data-guide-quiz="wrong">D. Báo lỗi tràn ngăn xếp</button>
+                    </div>
+                    <p class="guide-quiz__explain" hidden>✓ Chính xác! Theo cơ chế LIFO (vào sau ra trước), 30 được đẩy vào cuối cùng nên sẽ được lấy ra đầu tiên.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="anatomy-row">
+                <div class="anatomy-label">
+                  <span class="anatomy-label__badge">4. Nguồn tham khảo</span>
+                  <span>Chỉ liệt kê mục thực sự đã trích dẫn</span>
+                </div>
+                <div class="anatomy-sample">
+                  <div class="preview-foot" style="margin-top: 0; padding-top: 0; border-top: none;">
+                    <span class="preview-foot__label">Nguồn tham khảo</span>
+                    <span class="preview-foot__item"><b>[1]</b> Giáo trình DSA · Chương Ngăn xếp (Stack)</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 05. PHÍM TẮT & QUẢN LÝ HỘI THOẠI -->
+        <section class="guide-sec" id="thao-tac">
+          <div class="guide-sec__head">
+            <span class="guide-sec__kicker">Phần 05 · Thao tác thuận tiện</span>
+            <h2>Phím tắt, giao diện &amp; quản lý túi hội thoại</h2>
+          </div>
+
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thao tác / Phím tắt</th>
+                  <th>Chức năng trong Phòng đọc</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="kbd-tag">Enter</span></td>
+                  <td>Gửi nhanh câu hỏi hiện tại tới Stick.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd-tag">Shift</span> + <span class="kbd-tag">Enter</span></td>
+                  <td>Xuống dòng mới trong ô nhập (rất tiện khi bạn cần dán nhiều dòng code C).</td>
+                </tr>
+                <tr>
+                  <td><strong>+ Cuộc trò chuyện mới</strong></td>
+                  <td>Mở chủ đề mới độc lập ở thanh bên trái để không bị lẫn ngữ cảnh với bài cũ (lưu tối đa <strong>30 cuộc</strong>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Nút Sáng / Tối</strong></td>
+                  <td>Đổi giữa giao diện <em>Ấn phẩm giấy ngà</em> (ban ngày) và <em>Phòng đọc ban đêm</em> dịu mắt khi học khuya.</td>
+                </tr>
+                <tr>
+                  <td><strong>Xóa từng cuộc / Xóa tất cả</strong></td>
+                  <td>Di chuột vào tên cuộc trò chuyện ở thanh bên rồi bấm dấu <code>×</code> để dọn lẻ, hoặc bấm <em>Xóa tất cả</em> ở góc dưới.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 06. CÂU HỎI THƯỜNG GẶP (FAQ) -->
+        <section class="guide-sec" id="cau-hoi-thuong-gap">
+          <div class="guide-sec__head">
+            <span class="guide-sec__kicker">Phần 06 · Giải đáp thắc mắc</span>
+            <h2>Câu hỏi thường gặp của người dùng mới</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item academic-card" open>
+              <summary>
+                <span>Lịch sử câu hỏi của mình có bị người khác dùng chung máy tính nhìn thấy không?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__body">
+                Mỗi tài khoản đăng nhập có một ngăn lưu trữ riêng biệt trên trình duyệt (khóa <code>stick.chats.v1.&lt;mã_tài_khoản&gt;</code>). Khi bạn bấm <strong>Đăng xuất</strong> và người khác đăng nhập bằng tài khoản của họ trên cùng máy, họ sẽ không thấy lịch sử trò chuyện của bạn. Nội dung hội thoại cũng <strong>không lưu trên máy chủ</strong>.
+              </div>
+            </details>
+
+            <details class="faq-item academic-card">
+              <summary>
+                <span>Gõ tiếng Việt không dấu (ví dụ "danh sach lien ket") Stick có hiểu không?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__body">
+                <strong>Có.</strong> Bộ tìm kiếm BM25 của Stick tự động chuẩn hóa tiếng Việt không dấu và ghép cặp từ liền kề, nên bạn gõ <code>"con tro"</code> hay <code>"con trỏ"</code> đều truy xuất được đúng chương giáo trình tương ứng.
+              </div>
+            </details>
+
+            <details class="faq-item academic-card">
+              <summary>
+                <span>Vì sao đôi khi mình nhận thông báo "Bạn hỏi hơi nhanh rồi" hoặc "Hết lượt hỏi hôm nay"?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__body">
+                Để đảm bảo hệ thống hoạt động ổn định và miễn phí cho mọi sinh viên, mỗi tài khoản có giới hạn tốc độ mặc định (khoảng <strong>8 câu / phút</strong>) và toàn hệ thống có hạn mức lượt gọi AI mỗi ngày (tính theo múi giờ Việt Nam UTC+7). Khi gặp thông báo hỏi nhanh, bạn chỉ cần đợi chưa đầy 1 phút rồi gửi lại; câu hỏi vừa gõ vẫn được giữ nguyên trong ô nhập.
+              </div>
+            </details>
+
+            <details class="faq-item academic-card">
+              <summary>
+                <span>Câu trả lời của Stick có đảm bảo đúng 100% không?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__body">
+                Dù đã được khóa chặt vào tài liệu môn học bằng kỹ thuật RAG, mô hình AI vẫn có thể diễn đạt thiếu sót ở các trường hợp biên phức tạp. Bạn hãy luôn kiểm tra mục <strong>Nguồn tham khảo</strong> ở cuối câu trả lời và đối chiếu lại với giáo trình chính thức hoặc hỏi giảng viên hướng dẫn.
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- CTA CUỐI TRANG -->
+        <section class="guide-cta" aria-label="Bắt đầu sử dụng">
+          <div>
+            <h3>Đã sẵn sàng tra cứu bài học đầu tiên?</h3>
+            <p>Mở phòng đọc Stick để hỏi đáp trực tiếp cùng giáo trình Lập trình C &amp; Giải thuật.</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="chat.html" class="btn">Mở phòng đọc ngay →</a>
+            <a href="/" class="btn btn--outline">Về trang chủ</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand-logo__text">STICK<span>.</span></span>
+        <span class="footer__sep" aria-hidden="true">·</span>
+        <span>Thư viện Trợ lý Học thuật C &amp; DSA</span>
+      </div>
+      <p class="footer__note">
+        Câu trả lời được tổng hợp tự động bằng AI từ tài liệu môn học và có thể còn sai sót. Sinh viên cần đối chiếu với giáo trình chính thức.
+      </p>
+    </div>
+  </footer>
+
+  <div class="mc-toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <script src="nav-auth.js"></script>
+  <script src="guide.js"></script>
+</body>
+
+</html>
