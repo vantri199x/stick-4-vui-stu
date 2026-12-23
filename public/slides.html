@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thuyết trình Dự án Stick – Trợ lý Học thuật C &amp; DSA (10 Slides)</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="mc-theme.css" />
+  <link rel="stylesheet" href="slides.css" />
+</head>
+
+<body class="deck-body">
+
+  <!-- Thanh tiến độ trình chiếu -->
+  <div class="deck-progress" aria-hidden="true">
+    <div class="deck-progress__fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Thanh công cụ trên cùng đồng bộ với thiết kế dự án -->
+  <header class="deck-header">
+    <div class="deck-header__left">
+      <a href="/" class="brand-logo" aria-label="Stick Trang chủ">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+        </span>
+        <span class="brand-logo__text">STICK<span>.</span></span>
+      </a>
+      <span class="deck-header__divider" aria-hidden="true"></span>
+      <span class="deck-header__sub">Báo cáo Dự án · Trợ lý Học thuật C &amp; DSA</span>
+    </div>
+
+    <div class="deck-header__right">
+      <span class="deck-counter-badge" aria-live="polite">
+        <span id="slide-current">01</span>
+        <span>/</span>
+        <span id="slide-total">10</span>
+      </span>
+
+      <button type="button" class="deck-icon-btn" id="btn-overview" aria-pressed="false" title="Xem lưới 10 slides (Phím O)">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Xem tất cả</span>
+      </button>
+
+      <button type="button" class="deck-icon-btn" id="btn-fullscreen" title="Toàn màn hình">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện Sáng hoặc Tối" aria-pressed="false">
+        <svg class="ui-icon" data-theme-icon="moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="ui-icon" data-theme-icon="sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <span class="theme-toggle__label" data-theme-label>Tối</span>
+      </button>
+
+      <a href="/" class="deck-icon-btn">← Trang chủ</a>
+    </div>
+  </header>
+
+  <!-- Sân khấu trình chiếu 10 Slides -->
+  <main class="deck-stage" id="deck-stage">
+
+    <!-- ==================== SLIDE 01: TRANG BÌA ==================== -->
+    <section class="slide slide--cover is-active" aria-label="Slide 1: Giới thiệu dự án">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 01 · Tổng quan dự án</span>
+        </div>
+        <span class="slide__folio">STICK · v1.0</span>
+      </div>
+
+      <div class="cover-layout">
+        <div>
+          <h1 class="cover-title">Stick – Trợ lý AI Hỏi đáp Học thuật <span>Ngôn ngữ C</span> &amp; <span>DSA</span></h1>
+          <div class="cover-rule" aria-hidden="true"></div>
+          <p class="cover-desc">
+            Ứng dụng web hỗ trợ sinh viên tra cứu kiến thức <strong>Lập trình C</strong> và <strong>Cấu trúc dữ liệu &amp; Giải thuật</strong> dựa trực tiếp trên giáo trình môn học bằng kỹ thuật <strong>RAG (Retrieval-Augmented Generation)</strong>.
+          </p>
+          <div class="badge-row">
+            <span class="tech-pill tech-pill--primary">Node.js 20+ &amp; Express 5</span>
+            <span class="tech-pill">BM25 RAG tự cài đặt</span>
+            <span class="tech-pill">Groq / LLM Fallback</span>
+            <span class="tech-pill">OAuth 2.0 Google &amp; GitHub</span>
+            <span class="tech-pill">Vercel / Render</span>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-box__val">02</span>
+            <span class="stat-box__lbl">Giáo trình cốt lõi (Ngôn ngữ C &amp; DSA)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__val">245</span>
+            <span class="stat-box__lbl">Đoạn học liệu (chunks) đánh chỉ mục</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__val">[1], [2]</span>
+            <span class="stat-box__lbl">Trích dẫn nguồn trực tiếp từ giáo trình</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__val">04</span>
+            <span class="stat-box__lbl">Phân hệ giao diện: Chủ, Login, Chat, Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-card s-card--subtle">
+        <p><strong>Triết lý thiết kế:</strong> Giao diện <em>Classic Academic &amp; Digital Library</em> (Ấn phẩm giấy ngà &amp; Phòng đọc ban đêm) tối ưu khả năng đọc mã nguồn C và công thức thuật toán.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: BÀI TOÁN & MỤC TIÊU ==================== -->
+    <section class="slide" aria-label="Slide 2: Bài toán và Mục tiêu">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 02 · Đặt vấn đề</span>
+          <h2 class="slide__title">Bài toán thực tế &amp; <span>Giá trị giải quyết</span></h2>
+        </div>
+        <span class="slide__folio">02 / 10</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="s-card">
+          <span class="s-card__tag">Thực trạng khi tự học C &amp; DSA</span>
+          <h3>Khó khăn của sinh viên</h3>
+          <ul class="s-list">
+            <li><strong>Trừu tượng &amp; dễ nhầm lẫn:</strong> Con trỏ, cấp phát bộ nhớ <code>malloc</code>/<code>free</code>, đệ quy và đánh giá độ phức tạp Big-O khó hình dung.</li>
+            <li><strong>AI phổ thông dễ suy diễn (Hallucination):</strong> Thường trả lời trộn lẫn C++ (<code>cout</code>, <code>STL</code>) hoặc lệch chuẩn giáo trình trên lớp.</li>
+            <li><strong>Thiếu công cụ tự kiểm chứng:</strong> Sinh viên đọc lời giải thụ động, không biết trích từ chương nào và thiếu câu hỏi ôn tập ngay lập tức.</li>
+          </ul>
+        </div>
+
+        <div class="s-card s-card--primary">
+          <span class="s-card__tag">Lời giải của Stick</span>
+          <h3>4 Trụ cột hỗ trợ học thuật</h3>
+          <ul class="s-list">
+            <li><strong>Bám sát giáo trình (Grounded RAG):</strong> Chỉ trả lời dựa trên tài liệu trong <code>docs/</code>; nếu giáo trình chưa đề cập sẽ báo rõ thay vì bịa đặt.</li>
+            <li><strong>Chuẩn ANSI / ISO C:</strong> Toàn bộ mã minh họa viết bằng C thuần (<code>printf</code>, <code>scanf</code>, <code>struct</code>) kèm bảng giải thích từng dòng.</li>
+            <li><strong>Đối chiếu minh bạch:</strong> Gắn huy hiệu chỉ mục <code>[1]</code>, <code>[2]</code> dẫn tới đúng tên tệp và đầu mục giáo trình.</li>
+            <li><strong>Ôn tập chủ động:</strong> Tự động sinh hộp câu hỏi trắc nghiệm tương tác ở cuối mỗi bài giải thích khái niệm.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: KIẾN TRÚC TỔNG THỂ ==================== -->
+    <section class="slide" aria-label="Slide 3: Kiến trúc tổng thể và Công nghệ">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 03 · Kiến trúc hệ thống</span>
+          <h2 class="slide__title">Luồng xử lý &amp; <span>Ngăn xếp công nghệ</span></h2>
+        </div>
+        <span class="slide__folio">03 / 10</span>
+      </div>
+
+      <div class="flow-chain">
+        <div class="flow-step">
+          <span class="flow-step__num">BƯỚC 01 · CLIENT</span>
+          <h4>Trình duyệt</h4>
+          <p>HTML/CSS/JS thuần gửi câu hỏi + 12 lượt hội thoại gần nhất kèm header chống CSRF.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">BƯỚC 02 · GUARD</span>
+          <h4>Express 5 &amp; Auth</h4>
+          <p>Kiểm tra phiên OAuth cookie ký số, trạng thái khóa, <code>RATE_PER_MIN</code> &amp; <code>DAILY_LIMIT</code>.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">BƯỚC 03 · RETRIEVE</span>
+          <h4>BM25 RAG</h4>
+          <p>Ghép câu hỏi liền trước, tìm tối đa 4 đoạn giáo trình vượt ngưỡng <code>RAG_MIN_SCORE</code>.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">BƯỚC 04 · GENERATE</span>
+          <h4>AI Engine</h4>
+          <p>Đóng khung <code>&lt;tai_lieu&gt;</code> vào System Prompt, gọi LLM kèm cơ chế đổi model dự phòng.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__num">BƯỚC 05 · RENDER</span>
+          <h4> Đối chiếu &amp; Vẽ UI</h4>
+          <p>Lọc nguồn thực sự được trích dẫn, dựng Markdown an toàn bằng <code>textContent</code> &amp; Quiz.</p>
+        </div>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Tầng kiến trúc</th>
+              <th>Công nghệ sử dụng</th>
+              <th>Đặc điểm nổi bật</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Giao diện (Frontend)</strong></td>
+              <td>HTML5, CSS Variables, Vanilla JS</td>
+              <td>Không phụ thuộc framework nặng, hỗ trợ Sáng/Tối, lưu lịch sử theo từng tài khoản trên <code>localStorage</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Máy chủ &amp; Bảo mật</strong></td>
+              <td>Node.js 20+, Express 5, <code>helmet</code>, <code>cookie-session</code></td>
+              <td>Tự cài đặt OAuth 2.0 (Google/GitHub), giới hạn tần suất <code>express-rate-limit</code>, không cần cài đặt DBMS rời.</td>
+            </tr>
+            <tr>
+              <td><strong>Truy xuất &amp; AI</strong></td>
+              <td>BM25 thuần JS + OpenAI SDK (Groq / Gemini)</td>
+              <td>Xử lý tiếng Việt không dấu, hỗ trợ danh sách model dự phòng tự động và chế độ giả lập <code>AI_MOCK</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: CẤU TRÚC THƯ MỤC DỰ ÁN ==================== -->
+    <section class="slide" aria-label="Slide 4: Cấu trúc thư mục dự án">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 04 · Tổ chức mã nguồn</span>
+          <h2 class="slide__title">Cấu trúc thư mục <span>tách biệt rõ ràng</span></h2>
+        </div>
+        <span class="slide__folio">04 / 10</span>
+      </div>
+
+      <div class="grid-2--asym">
+        <div class="mc-code tree-code">
+          <div class="mc-code__bar">
+            <span class="code__lang">WORKSPACE</span>
+            <span>stick-4-vui-stu/</span>
+          </div>
+          <pre><code>stick-4-vui-stu/
+├── <span class="tok-kw">docs/</span>               <span class="tok-cm"># Kho giáo trình (.txt, .md)</span>
+│   ├── c/giao-trinh-c.txt      <span class="tok-cm"># 114 đoạn (~116 KB)</span>
+│   └── dsa/giao-trinh-dsa.txt  <span class="tok-cm"># 131 đoạn (~113 KB)</span>
+├── <span class="tok-kw">data/</span>               <span class="tok-cm"># Kho JSON người dùng &amp; thống kê</span>
+│   └── db.json                 <span class="tok-cm"># Ghi nguyên tử (.tmp -&gt; rename)</span>
+├── <span class="tok-fn">public/</span>             <span class="tok-cm"># Tệp tĩnh phục vụ trình duyệt</span>
+│   ├── mc-theme.css, theme.js  <span class="tok-cm"># Hệ thiết kế học thuật Sáng/Tối</span>
+│   ├── index.html, style.css   <span class="tok-cm"># Trang chủ ấn phẩm số</span>
+│   ├── login.html, auth.css    <span class="tok-cm"># Thẻ bạn đọc OAuth 2.0</span>
+│   ├── chat.html, chat.js      <span class="tok-cm"># Phòng đọc &amp; hỏi đáp AI</span>
+│   └── admin.html, admin.js    <span class="tok-cm"># Bảng điều khiển quản trị</span>
+├── <span class="tok-str">src/</span>                <span class="tok-cm"># Logic máy chủ (ẩn khỏi trình duyệt)</span>
+│   ├── server.js               <span class="tok-cm"># Express, bảo mật, POST /api/chat</span>
+│   ├── rag.js, eval.js         <span class="tok-cm"># Cắt đoạn, BM25 &amp; kiểm thử RAG</span>
+│   ├── ai.js                   <span class="tok-cm"># Chỉ dẫn hệ thống &amp; gọi LLM</span>
+│   └── auth.js, store.js, admin-api.js
+└── vercel.json, package.json, .env.example</code></pre>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">Nguyên tắc phân tách</span>
+          <h3>Gọn nhẹ &amp; An toàn</h3>
+          <ul class="s-list">
+            <li><strong>Cô lập vùng public:</strong> Express chỉ mở tĩnh thư mục <code>public/</code>; toàn bộ <code>src/</code>, <code>docs/</code>, <code>data/</code> và <code>.env</code> không thể tải trực tiếp qua URL.</li>
+            <li><strong>Dễ mở rộng học liệu:</strong> Chỉ cần thêm tệp <code>.txt</code> hoặc <code>.md</code> vào <code>docs/</code>, máy chủ tự động quét đệ quy và lập chỉ mục khi khởi động.</li>
+            <li><strong>Không cần Database Server:</strong> <code>src/store.js</code> gom thay đổi sau 1 giây, ghi ra tệp tạm trước khi đổi tên sang <code>data/db.json</code> để chống hỏng dữ liệu.</li>
+            <li><strong>Tái sử dụng giao diện:</strong> <code>mc-theme.css</code> định nghĩa bảng màu &amp; kiểu chữ chung cho toàn bộ trang.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: CƠ CHẾ RAG & BM25 ==================== -->
+    <section class="slide" aria-label="Slide 5: Cơ chế RAG và Tìm kiếm BM25">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 05 · Lõi truy xuất tài liệu (`src/rag.js`)</span>
+          <h2 class="slide__title">Cắt đoạn thông minh &amp; <span>Tìm kiếm BM25 tiếng Việt</span></h2>
+        </div>
+        <span class="slide__folio">05 / 10</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="s-card">
+          <span class="s-card__tag">01 · Chunking</span>
+          <h3>Cắt đoạn theo đầu mục</h3>
+          <ul class="s-list">
+            <li>Nhận diện tiêu đề Markdown <code>#</code> và mục giáo trình (<em>Chương 1</em>, <em>Bài 2</em>, <em>1.2.</em>).</li>
+            <li><strong>Bảo toàn mã C:</strong> Không cắt ngang bên trong rào <code>```</code> và không nhầm <code>#include</code>, <code>#define</code> là tiêu đề.</li>
+            <li>Độ dài tối đa ~<code>900</code> ký tự/đoạn, tự đánh số <em>(phần 1, 2...)</em> cho mục dài.</li>
+          </ul>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">02 · Tokenization</span>
+          <h3>Xử lý tiếng Việt</h3>
+          <ul class="s-list">
+            <li><strong>Chuẩn hóa không dấu:</strong> Gõ <code>"con tro"</code> vẫn khớp chính xác với <code>"con trỏ"</code> trong giáo trình.</li>
+            <li><strong>Unigram + Bigram:</strong> Tách cả từ đơn lẫn cặp từ liền kề (<code>con_tro</code>, <code>danh_sach</code>) để giữ ngữ nghĩa cụm từ.</li>
+            <li>Loại bỏ danh sách hư từ phổ biến và nhân đôi trọng số cho tiêu đề thật.</li>
+          </ul>
+        </div>
+
+        <div class="s-card s-card--accent">
+          <span class="s-card__tag">03 · Ranking &amp; Eval</span>
+          <h3>Xếp hạng &amp; Lọc ngưỡng</h3>
+          <ul class="s-list">
+            <li>Chấm điểm <strong>BM25</strong> (<code>K1 = 1.5</code>, <code>B = 0.75</code>), giữ tối đa <strong>4 đoạn</strong> có điểm ≥ <code>RAG_MIN_SCORE</code> (mặc định 6) và ≥ 35% điểm cao nhất.</li>
+            <li><strong>Nhớ ngữ cảnh hỏi tiếp:</strong> Ghép câu hỏi liền trước khi tìm kiếm.</li>
+            <li>Có bộ kiểm thử tự động <code>src/eval.js</code> đo độ tách biệt trong/ngoài phạm vi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s-card s-card--subtle">
+        <p><strong>Trích xuất chỉ mục thật:</strong> Sau khi AI trả lời, <code>server.js</code> loại bỏ khối code (tránh nhầm biểu thức mảng <code>a[1]</code>) rồi đối chiếu các ký hiệu <code>[1]</code>, <code>[2]</code> để chỉ hiển thị đúng những nguồn thực sự được trích dẫn.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: ĐỘNG CƠ AI & CẤU TRÚC SƯ PHẠM ==================== -->
+    <section class="slide" aria-label="Slide 6: Động cơ AI và Cấu trúc câu trả lời">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 06 · Chỉ dẫn hệ thống (`src/ai.js`)</span>
+          <h2 class="slide__title">Điều phối mô hình AI &amp; <span>Cấu trúc sư phạm</span></h2>
+        </div>
+        <span class="slide__folio">06 / 10</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="s-card">
+          <span class="s-card__tag">Phân loại &amp; Dự phòng</span>
+          <h3>Kiểm soát hành vi mô hình</h3>
+          <ul class="s-list">
+            <li><strong>Phân loại 3 tình huống:</strong> (1) Kiến thức C/DSA → bám sát <code>&lt;tai_lieu&gt;</code>; (2) Chào hỏi/về Stick → đáp ngắn 1–3 câu; (3) Ngoài phạm vi → lịch sự từ chối.</li>
+            <li><strong>Chuỗi model dự phòng:</strong> Tự động chuyển sang model tiếp theo khi gặp lỗi quá tải (<code>429</code>, <code>502</code>, <code>503</code>) và thử lại thông minh.</li>
+            <li><strong>Chế độ <code>AI_MOCK=true</code>:</strong> Trả về bài giải mẫu đầy đủ bảng biểu, code C và quiz để phát triển giao diện không tốn hạn mức API.</li>
+          </ul>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag"> Chuẩn trình bày bài giải</span>
+          <h3>4 phần trực quan cho sinh viên</h3>
+          <p>Mở đầu định nghĩa trực tiếp → Mục đánh số (ví dụ đời thường, code C có nút <em>Chép</em>, bảng giải thích) → Dòng <em>Tóm lại</em> &amp; Trắc nghiệm tương tác:</p>
+
+          <div class="demo-quiz">
+            <div class="demo-quiz__q">Thử bấm: Cho <code>int a = 20; int *p = &amp;a;</code> Giá trị của <code>*p</code> là?</div>
+            <div class="demo-quiz__opts">
+              <button type="button" class="demo-quiz__opt" data-quiz-opt="wrong">A. Địa chỉ của biến a</button>
+              <button type="button" class="demo-quiz__opt" data-quiz-opt="correct">B. 20</button>
+              <button type="button" class="demo-quiz__opt" data-quiz-opt="wrong">C. Địa chỉ của p</button>
+              <button type="button" class="demo-quiz__opt" data-quiz-opt="wrong">D. Lỗi biên dịch</button>
+            </div>
+            <p class="demo-quiz__explain" hidden>✓ Chính xác! <code>p</code> lưu địa chỉ của <code>a</code> nên toán tử giải tham chiếu <code>*p</code> trả về giá trị 20.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: GIAO DIỆN & TRẢI NGHIỆM NGƯỜI DÙNG ==================== -->
+    <section class="slide" aria-label="Slide 7: Giao diện và Trải nghiệm bạn đọc">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 07 · Thiết kế giao diện (`public/`)</span>
+          <h2 class="slide__title"> Phong cách <span>Thư viện Học thuật Số</span></h2>
+        </div>
+        <span class="slide__folio">07 / 10</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="s-card">
+          <span class="s-card__tag">index.html</span>
+          <h3>Trang chủ Ấn phẩm</h3>
+          <p>Bố cục bìa tạp chí đại học với bộ chữ <strong>Lora</strong> (tiêu đề), <strong>Be Vietnam Pro</strong> (nội dung) và <strong>JetBrains Mono</strong> (mã C), kèm thẻ phiếu tra cứu mẫu Tháp Hà Nội &amp; Con trỏ.</p>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">login.html</span>
+          <h3>Thẻ bạn đọc OAuth</h3>
+          <p>Đăng nhập một chạm qua <strong>Google</strong> hoặc <strong>GitHub</strong>, tự khởi tạo hồ sơ ở lần đầu mà không cần mật khẩu; tự động làm mờ nhà cung cấp chưa cấu hình.</p>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">chat.html</span>
+          <h3>Phòng đọc &amp; Hỏi đáp</h3>
+          <p>Quản lý tối đa <strong>30 cuộc hội thoại</strong> lưu tách biệt theo từng mã tài khoản (<code>stick.chats.v1.&lt;id&gt;</code>), gợi ý chủ đề nhanh và tô màu cú pháp C.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="s-card s-card--subtle">
+          <p><strong>Hai chế độ đọc sách:</strong> Chuyển đổi mượt mà giữa <em>Light Ivory</em> (Giấy ngà <code>#FAF7F2</code> + Xanh rêu cổ điển <code>#1B4332</code>) và <em>Night Reading Room</em> (Phòng đọc đêm <code>#141816</code>).</p>
+        </div>
+        <div class="s-card s-card--subtle">
+          <p><strong>Tương thích đa thiết bị:</strong> Giao diện đáp ứng (Responsive) với thanh bên trượt gọn trên điện thoại, phím tắt <code>Enter</code> gửi tin và tự hoàn trả câu hỏi vào ô nhập nếu mạng lỗi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: PHÂN HỆ QUẢN TRỊ ==================== -->
+    <section class="slide" aria-label="Slide 8: Phân hệ Quản trị Hệ thống">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 08 · Vận hành &amp; Giám sát (`admin.html`)</span>
+          <h2 class="slide__title">Trang quản trị <span>3 phân mục trực quan</span></h2>
+        </div>
+        <span class="slide__folio">08 / 10</span>
+      </div>
+
+      <p class="slide__lead">Quyền quản trị được cấp tự động theo danh sách <code>ADMIN_EMAILS</code> (Google đã xác minh) và <code>ADMIN_GITHUB</code> trong biến môi trường.</p>
+
+      <div class="grid-3">
+        <div class="s-card s-card--primary">
+          <span class="s-card__tag">Tab 01 · Overview</span>
+          <h3>Tổng quan &amp; Biểu đồ</h3>
+          <ul class="s-list">
+            <li>Thống kê tổng bạn đọc, người mới 7 ngày, lượt hỏi hôm nay và hạn mức AI còn lại trong ngày.</li>
+            <li>Theo dõi số lần chạm giới hạn tần suất và lỗi gọi AI.</li>
+            <li>Biểu đồ lưu lượng câu hỏi trong <strong>14 ngày gần nhất</strong> (lưu lịch sử tối đa 120 ngày theo múi giờ UTC+7).</li>
+          </ul>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">Tab 02 · Users</span>
+          <h3>Quản lý bạn đọc</h3>
+          <ul class="s-list">
+            <li>Tra cứu nhanh theo họ tên, email hoặc tên tài khoản GitHub.</li>
+            <li>Xem thời điểm tham gia, hoạt động gần nhất và tổng số câu đã hỏi.</li>
+            <li><strong>Khóa / Mở khóa</strong> tài khoản vi phạm (có chốt chặn không cho tự khóa chính mình hoặc khóa quản trị viên khác).</li>
+          </ul>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">Tab 03 · Docs &amp; RAG</span>
+          <h3>Kho học liệu &amp; Kiểm thử</h3>
+          <ul class="s-list">
+            <li>Hiển thị danh sách tệp giáo trình đã nạp kèm số đoạn và tổng số ký tự.</li>
+            <li><strong>Công cụ thử nghiệm RAG trực tiếp:</strong> Nhập câu hỏi bất kỳ để xem 6 đoạn trích có điểm BM25 cao nhất, giúp tinh chỉnh <code>RAG_MIN_SCORE</code> chính xác.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: BẢO MẬT & QUYỀN RIÊNG TƯ ==================== -->
+    <section class="slide" aria-label="Slide 9: Bảo mật, Giới hạn và Quyền riêng tư">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 09 · An toàn thông tin</span>
+          <h2 class="slide__title">Bảo mật đa lớp &amp; <span>Tôn trọng quyền riêng tư</span></h2>
+        </div>
+        <span class="slide__folio">09 / 10</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="s-card">
+          <span class="s-card__tag">Bảo vệ ứng dụng Web &amp; OAuth</span>
+          <h3>Chống tấn công phổ biến</h3>
+          <ul class="s-list">
+            <li><strong>OAuth 2.0 an toàn:</strong> Mã <code>state</code> ngẫu nhiên dùng một lần, đối sánh thời gian hằng định (<code>timingSafeEqual</code>) và danh sách trắng trang đích chống Open Redirect.</li>
+            <li><strong>Cookie &amp; Chống CSRF:</strong> Phiên <code>stick_session</code> ký bí mật (<code>httpOnly</code>, <code>sameSite: lax</code>); mọi API ghi dữ liệu bắt buộc kèm header <code>X-Requested-With: stick</code>.</li>
+            <li><strong>Chống XSS &amp; Prompt Injection:</strong> Sử dụng <code>helmet</code> (CSP chặt chẽ), dựng giao diện qua <code>textContent</code> và lọc bỏ thẻ <code>&lt;tai_lieu&gt;</code> giả mạo từ đầu vào.</li>
+          </ul>
+        </div>
+
+        <div class="s-card">
+          <span class="s-card__tag">Kiểm soát tài nguyên &amp; Riêng tư</span>
+          <h3>Ổn định chi phí vận hành</h3>
+          <ul class="s-list">
+            <li><strong>Giới hạn kép:</strong> Tối đa <code>RATE_PER_MIN</code> (8 câu/phút/tài khoản) kết hợp trần toàn hệ thống <code>DAILY_LIMIT</code> (300 lượt/ngày).</li>
+            <li><strong>Kiểm soát dữ liệu vào:</strong> Chặn JSON quá <code>100KB</code>, giới hạn câu hỏi tối đa <code>1000</code> ký tự và thời gian chờ <code>AI_TIMEOUT_MS</code>.</li>
+            <li><strong>Quyền riêng tư của sinh viên:</strong> Nội dung hội thoại chỉ lưu trên trình duyệt của người dùng, <strong>không lưu trên máy chủ</strong> và không ghi vào nhật ký lỗi (server logs).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: TRIỂN KHAI & HƯỚNG PHÁT TRIỂN ==================== -->
+    <section class="slide" aria-label="Slide 10: Triển khai và Hướng phát triển">
+      <div class="slide__head">
+        <div>
+          <span class="slide__kicker">Slide 10 · Tổng kết &amp; Lộ trình</span>
+          <h2 class="slide__title">Triển khai thực tế &amp; <span>Hướng phát triển</span></h2>
+        </div>
+        <span class="slide__folio">10 / 10</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="s-card">
+          <span class="s-card__tag">Triển khai đám mây</span>
+          <h3>Sẵn sàng cho Vercel &amp; Render</h3>
+          <ul class="s-list">
+            <li>Cấu hình <code>vercel.json</code> đóng gói kèm <code>docs/**</code> và <code>public/**</code>, tự nhận diện môi trường proxy để cấp cookie bảo mật HTTPS.</li>
+            <li>Endpoint <code>GET /api/health</code> phục vụ giám sát trạng thái máy chủ tự động.</li>
+            <li>Cấu hình linh hoạt 100% qua biến môi trường (<code>.env</code>), dễ dàng nhân bản cho các học phần khác.</li>
+          </ul>
+        </div>
+
+        <div class="s-card s-card--accent">
+          <span class="s-card__tag">Lộ trình nâng cấp</span>
+          <h3>Hướng phát triển tiếp theo</h3>
+          <ul class="s-list">
+            <li><strong>Hybrid Search:</strong> Kết hợp tìm kiếm từ khóa BM25 với Vector Embeddings để hiểu sâu hơn các câu hỏi diễn đạt đồng nghĩa.</li>
+            <li><strong>Kho dữ liệu bền vững trên Cloud:</strong> Tích hợp PostgreSQL / Firestore thay cho tệp JSON cục bộ khi chạy Serverless quy mô lớn.</li>
+            <li><strong>Thực thi mã C an toàn:</strong> Nhúng hộp cát biên dịch &amp; chạy thử đoạn mã C (WebAssembly) ngay trong khung hội thoại.</li>
+            <li><strong>Mở rộng học phần:</strong> Bổ sung giáo trình Kiến trúc máy tính, Hệ điều hành và Lập trình hướng đối tượng.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s-card s-card--primary" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3>Cảm ơn thầy cô và các bạn đã theo dõi!</h3>
+          <p>Trải nghiệm trực tiếp trợ lý học thuật Stick ngay trên trình duyệt.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a href="/chat.html" class="btn">Mở phòng đọc Stick →</a>
+          <a href="/" class="btn btn--outline">Về trang chủ</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Chân trang điều hướng Slide -->
+  <footer class="deck-footer">
+    <div class="deck-dots" id="deck-dots" role="tablist" aria-label="Chọn nhanh slide"></div>
+
+    <span class="deck-hint">
+      Dùng phím <kbd>←</kbd> <kbd>→</kbd> để chuyển slide · <kbd>O</kbd> xem toàn bộ · <kbd>Ctrl+P</kbd> xuất PDF
+    </span>
+
+    <div class="deck-nav-btns">
+      <button type="button" class="btn btn--outline deck-nav-btn" id="btn-prev">← Trước</button>
+      <button type="button" class="btn deck-nav-btn" id="btn-next">Tiếp theo →</button>
+    </div>
+  </footer>
+
+  <script src="slides.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,704 @@
+/* ==========================================================================
+   Stick · Bản trình chiếu Học thuật (10 Slides)
+   Kế thừa hoàn toàn hệ thống thiết kế từ `mc-theme.css`
+   (Lora · Be Vietnam Pro · JetBrains Mono | Ivory & Night Reading Room)
+   ========================================================================== */
+
+.deck-body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+  color: var(--text);
+}
+
+/* --- Thanh tiến trình mảnh ở đỉnh trang --- */
+.deck-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--border);
+  z-index: 40;
+}
+
+.deck-progress__fill {
+  height: 100%;
+  width: 10%;
+  background: var(--primary);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .deck-progress__fill {
+  background: var(--accent);
+}
+
+/* --- Header đồng bộ với index.html --- */
+.deck-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 clamp(18px, 3.5vw, 44px);
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  z-index: 30;
+}
+
+.deck-header__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.deck-header__divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+}
+
+.deck-header__sub {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.deck-header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deck-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+
+.deck-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.deck-icon-btn:hover {
+  background: var(--bg-surface-subtle);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* --- Vùng sân khấu Slide --- */
+.deck-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.4vh, 28px) clamp(18px, 3.5vw, 48px);
+}
+
+.slide {
+  display: none;
+  width: min(1160px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(24px, 3.6vh, 42px) clamp(26px, 3.6vw, 52px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  animation: slide-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.is-active {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 2.4vh, 26px);
+}
+
+.slide--cover {
+  border-top-width: 4px;
+  background: linear-gradient(180deg, var(--bg-surface-warm) 0%, var(--bg-surface) 100%);
+}
+
+@keyframes slide-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Đầu mục mỗi Slide --- */
+.slide__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.slide__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.slide__kicker::before {
+  content: "";
+  width: 20px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+.slide__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.slide__title span {
+  color: var(--primary-ink);
+}
+
+.slide__folio {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.slide__lead {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-top: -6px;
+}
+
+/* --- Bố cục lưới bên trong Slide --- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.grid-2--asym {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* --- Thẻ nội dung học thuật --- */
+.s-card {
+  padding: 16px 18px;
+  background: var(--bg-surface-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.s-card--subtle {
+  background: var(--bg-surface-subtle);
+}
+
+.s-card--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.s-card--primary {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.s-card__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.s-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.s-card p {
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* --- Danh sách gạch đầu dòng học thuật --- */
+.s-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.s-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.s-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+[data-theme="dark"] .s-list li::before {
+  background: var(--primary-ink);
+}
+
+.s-list li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.s-list code,
+.s-card code,
+.slide p code,
+.tbl code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inline-code);
+  color: var(--primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+/* --- Slide 1: Cover đặc biệt --- */
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 10px 0 14px;
+}
+
+.cover-title span {
+  color: var(--primary-ink);
+}
+
+.cover-rule {
+  width: 56px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 16px;
+}
+
+.cover-desc {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.tech-pill--primary {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+}
+
+.stat-box__val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary-ink);
+  line-height: 1.2;
+}
+
+.stat-box__lbl {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* --- Sơ đồ luồng kiến trúc (Pipeline) --- */
+.flow-chain {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.flow-step {
+  position: relative;
+  padding: 14px 13px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flow-step__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.flow-step h4 {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.flow-step p {
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* --- Cây thư mục dạng khối mã học thuật --- */
+.tree-code {
+  margin: 0;
+}
+
+.tree-code pre {
+  padding: 13px 16px;
+  font-size: 0.8rem;
+  line-height: 1.52;
+}
+
+/* --- Hộp Quiz tương tác mẫu trên Slide 6 --- */
+.demo-quiz {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+}
+
+.demo-quiz__q {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.demo-quiz__opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.demo-quiz__opt {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.demo-quiz__opt:hover {
+  border-color: var(--primary);
+}
+
+.demo-quiz__opt.is-correct {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok);
+  font-weight: 600;
+}
+
+.demo-quiz__opt.is-wrong {
+  background: var(--status-err-bg);
+  border-color: var(--status-err-border);
+  color: var(--status-err);
+}
+
+.demo-quiz__explain {
+  margin-top: 9px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* --- Chân trang điều hướng Slide --- */
+.deck-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 58px;
+  padding: 0 clamp(18px, 3.5vw, 44px);
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border);
+  z-index: 30;
+}
+
+.deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.deck-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.deck-dot:hover {
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.deck-dot.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FAF7F2;
+}
+
+[data-theme="dark"] .deck-dot.is-active {
+  background: #2D6A4F;
+  border-color: #52B788;
+}
+
+.deck-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-nav-btn {
+  padding: 7px 14px;
+  font-size: 0.84rem;
+}
+
+.deck-hint {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.deck-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* --- Chế độ Xem lưới 10 Slides / In PDF --- */
+body.is-overview {
+  height: auto;
+  overflow-y: auto;
+}
+
+body.is-overview .deck-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  padding: 28px clamp(18px, 3.5vw, 44px);
+  overflow: visible;
+}
+
+body.is-overview .slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  max-height: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+body.is-overview .slide:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+/* --- Responsive & Print --- */
+@media (max-width: 960px) {
+  .cover-layout,
+  .grid-2,
+  .grid-2--asym,
+  .grid-3,
+  .grid-4,
+  .flow-chain {
+    grid-template-columns: 1fr;
+  }
+  .deck-hint,
+  .deck-header__sub,
+  .deck-header__divider {
+    display: none;
+  }
+}
+
+@media print {
+  .deck-header,
+  .deck-footer,
+  .deck-progress {
+    display: none !important;
+  }
+  .deck-body {
+    height: auto;
+    overflow: visible;
+    background: #FFFFFF;
+  }
+  .deck-stage {
+    display: block;
+    padding: 0;
+    overflow: visible;
+  }
+  .slide {
+    display: flex !important;
+    width: 100%;
+    max-height: none;
+    margin-bottom: 24px;
+    page-break-after: always;
+    box-shadow: none;
+  }
+}
